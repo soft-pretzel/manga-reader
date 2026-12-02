@@ -6,7 +6,7 @@ import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:unseal/unseal.dart' as unseal;
 
-import '../models/book.dart';
+import '../models/book/book.dart';
 import '../models/folder.dart';
 import '../models/library/library.dart';
 import '../models/opds_feed.dart';

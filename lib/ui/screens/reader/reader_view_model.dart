@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 
-import '../../../data/models/book.dart';
+import '../../../data/models/book/book.dart';
 import '../../../data/models/settings.dart';
 import '../../../data/repositories/library_repository_old.dart';
 import '../../../data/repositories/settings_repository.dart';

@@ -4,7 +4,7 @@ import 'package:sqflite/sqflite.dart';
 import 'package:uuid/uuid.dart';
 
 import '../../utils/result.dart';
-import '../models/book.dart';
+import '../models/book/book.dart';
 import '../models/folder.dart';
 import '../models/opds_feed.dart';
 import '../models/server/server.dart';
@@ -124,15 +124,15 @@ class DatabaseService {
     return server.singleOrNull != null ? OpdsFeed.fromMap(server.single) : null;
   }
 
-  Future<Result<List<Server>>> getServers() async {
-    final db = await _database();
-    try {
-      final mapList = await db.query('servers');
-      return Result.ok([for (final map in mapList) Server.fromJson(map)]);
-    } on Exception catch (e) {
-      return Result.error(e);
-    }
-  }
+  // Future<Result<List<Server>>> getServers() async {
+  //   final db = await _database();
+  //   try {
+  //     final mapList = await db.query('servers');
+  //     return Result.ok([for (final map in mapList) Server.fromJson(map)]);
+  //   } on Exception catch (e) {
+  //     return Result.error(e);
+  //   }
+  // }
 
   Future<void> insertBook(Book book) async {
     final db = await _database();
@@ -144,24 +144,24 @@ class DatabaseService {
     await db.insert('folders', folder.toMap());
   }
 
-  Future<Result<Server>> insertServer(Server server) async {
-    final db = await _database();
-    try {
-      final id = await db.insert('servers', server.toJson());
-      if (id != 0) {
-        final server = await db.query(
-          'servers',
-          where: 'id = ?',
-          whereArgs: [id],
-        );
-        return Result.ok(Server.fromJson(server.single));
-      } else {
-        return Result.error(Exception('Invalid server'));
-      }
-    } on Exception catch (e) {
-      return Result.error(e);
-    }
-  }
+  // Future<Result<Server>> insertServer(Server server) async {
+  //   final db = await _database();
+  //   try {
+  //     final id = await db.insert('servers', server.toJson());
+  //     if (id != 0) {
+  //       final server = await db.query(
+  //         'servers',
+  //         where: 'id = ?',
+  //         whereArgs: [id],
+  //       );
+  //       return Result.ok(Server.fromJson(server.single));
+  //     } else {
+  //       return Result.error(Exception('Invalid server'));
+  //     }
+  //   } on Exception catch (e) {
+  //     return Result.error(e);
+  //   }
+  // }
 
   Future<void> updateBook(Book book) async {
     final db = await _database();

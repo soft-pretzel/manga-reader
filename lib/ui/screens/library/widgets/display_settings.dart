@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../data/models/book.dart';
+import '../../../../data/models/book/book.dart';
 import '../library_view_model.dart';
 
 class DisplaySettings extends StatelessWidget {

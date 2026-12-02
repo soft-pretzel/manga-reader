@@ -1,6 +1,6 @@
 import 'package:material_ui/material_ui.dart';
 
-import '../models/book.dart';
+import '../models/book/book.dart';
 import '../models/settings.dart';
 import '../services/database_service.dart';
 import '../services/local_storage_service.dart';

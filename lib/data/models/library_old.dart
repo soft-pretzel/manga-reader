@@ -1,4 +1,4 @@
-import 'book.dart';
+import 'book/book.dart';
 import 'folder.dart';
 import 'opds_feed.dart';
 import 'settings.dart';

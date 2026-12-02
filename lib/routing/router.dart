@@ -2,6 +2,8 @@ import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 import 'package:provider/provider.dart';
 
+import '../features/library/presentation/library_view.dart';
+import '../features/library/presentation/library_view_model.dart';
 import '../ui/screens/book/book_view.dart';
 import '../ui/screens/book/book_view_model.dart';
 import 'routes.dart';
@@ -15,8 +17,8 @@ import '../ui/screens/settings/storage/storage_settings_view.dart';
 import '../ui/screens/settings/storage/storage_settings_view_model.dart';
 import '../ui/screens/home/home_view.dart';
 import '../ui/screens/home/home_view_model.dart';
-import '../ui/screens/library/library_view_model.dart';
-import '../ui/screens/library/library_view.dart';
+// import '../ui/screens/library/library_view_model.dart';
+// import '../ui/screens/library/library_view.dart';
 import '../ui/screens/reader/reader_view.dart';
 import '../ui/screens/reader/reader_view_model.dart';
 import '../ui/screens/settings/settings_view.dart';
@@ -60,56 +62,55 @@ final router = GoRouter(
               path: RoutePaths.library,
               builder: (context, state) {
                 final viewModel = LibraryViewModel(
-                  libraryRepository: context.read(),
-                  settingsRepository: context.read(),
-                  serverRepository: context.read(),
+                  addServer: context.read(),
+                  watchAllServers: context.read(),
                 );
                 return LibraryView(viewModel: viewModel);
               },
-              routes: [
-                GoRoute(
-                  name: RouteNames.folder,
-                  path: RoutePaths.folder,
-                  builder: (context, state) {
-                    final viewModel = LibraryViewModel(
-                      id: state.pathParameters['folderId'],
-                      libraryRepository: context.read(),
-                      settingsRepository: context.read(),
-                      serverRepository: context.read(),
-                    );
-                    return LibraryView(viewModel: viewModel);
-                  },
-                ),
-                GoRoute(
-                  name: RouteNames.opds,
-                  path: RoutePaths.opds,
-                  builder: (context, state) {
-                    final viewModel = LibraryViewModel(
-                      id: state.pathParameters['opdsId'],
-                      libraryRepository: context.read(),
-                      settingsRepository: context.read(),
-                      serverRepository: context.read(),
-                    );
-                    return LibraryView(viewModel: viewModel);
-                  },
-                  routes: [
-                    GoRoute(
-                      name: RouteNames.opdsEntry,
-                      path: RoutePaths.opdsEntry,
-                      builder: (context, state) {
-                        final viewModel = LibraryViewModel(
-                          id: state.pathParameters['opdsId'],
-                          path: state.pathParameters['path'],
-                          libraryRepository: context.read(),
-                          settingsRepository: context.read(),
-                          serverRepository: context.read(),
-                        );
-                        return LibraryView(viewModel: viewModel);
-                      },
-                    ),
-                  ],
-                ),
-              ],
+              // routes: [
+              //   GoRoute(
+              //     name: RouteNames.folder,
+              //     path: RoutePaths.folder,
+              //     builder: (context, state) {
+              //       final viewModel = LibraryViewModel(
+              //         id: state.pathParameters['folderId'],
+              //         libraryRepository: context.read(),
+              //         settingsRepository: context.read(),
+              //         serverRepository: context.read(),
+              //       );
+              //       return LibraryView(viewModel: viewModel);
+              //     },
+              //   ),
+              //   GoRoute(
+              //     name: RouteNames.opds,
+              //     path: RoutePaths.opds,
+              //     builder: (context, state) {
+              //       final viewModel = LibraryViewModel(
+              //         id: state.pathParameters['opdsId'],
+              //         libraryRepository: context.read(),
+              //         settingsRepository: context.read(),
+              //         serverRepository: context.read(),
+              //       );
+              //       return LibraryView(viewModel: viewModel);
+              //     },
+              //     routes: [
+              //       GoRoute(
+              //         name: RouteNames.opdsEntry,
+              //         path: RoutePaths.opdsEntry,
+              //         builder: (context, state) {
+              //           final viewModel = LibraryViewModel(
+              //             id: state.pathParameters['opdsId'],
+              //             path: state.pathParameters['path'],
+              //             libraryRepository: context.read(),
+              //             settingsRepository: context.read(),
+              //             serverRepository: context.read(),
+              //           );
+              //           return LibraryView(viewModel: viewModel);
+              //         },
+              //       ),
+              //     ],
+              //   ),
+              // ],
             ),
           ],
         ),

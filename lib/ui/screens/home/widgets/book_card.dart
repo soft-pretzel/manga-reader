@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../data/models/book.dart';
+import '../../../../data/models/book/book.dart';
 import '../../../../routing/routes.dart';
 import '../home_view_model.dart';
 
@@ -76,17 +76,16 @@ class BookCard extends StatelessWidget {
                                   boxShadow: [
                                     BoxShadow(
                                       blurRadius: 8,
-                                      color: ColorScheme.of(
-                                        context,
-                                      ).surface.withAlpha(153),
+                                      color: ColorScheme.of(context).surface
+                                          .withAlpha(153),
                                       spreadRadius: 8,
                                     ),
                                   ],
                                 ),
                                 child: LinearProgressIndicator(
-                                  backgroundColor: ColorScheme.of(
-                                    context,
-                                  ).surface.withAlpha(153),
+                                  backgroundColor: ColorScheme.of(context)
+                                      .surface
+                                      .withAlpha(153),
                                   borderRadius: .all(.circular(2)),
                                   color: ColorScheme.of(context).primary,
                                   value: book.currentPage / book.pageCount!,
@@ -120,9 +119,8 @@ class BookCard extends StatelessWidget {
                 maxLines: 1,
                 overflow: .ellipsis,
                 text: TextSpan(
-                  style: DefaultTextStyle.of(
-                    context,
-                  ).style.apply(color: ColorScheme.of(context).outline),
+                  style: DefaultTextStyle.of(context).style
+                      .apply(color: ColorScheme.of(context).outline),
                   text:
                       '${(book.currentPage / book.pageCount! * 100).round()}%',
                 ),

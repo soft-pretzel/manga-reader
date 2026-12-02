@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../data/models/book.dart';
+import '../../../../data/models/book/book.dart';
 import '../../../../routing/routes.dart';
 import '../library_view_model.dart';
 import 'book_menu.dart';
@@ -81,17 +81,17 @@ class BookGridTile extends StatelessWidget {
                                         boxShadow: [
                                           BoxShadow(
                                             blurRadius: 8,
-                                            color: ColorScheme.of(
-                                              context,
-                                            ).surface.withAlpha(153),
+                                            color: ColorScheme.of(context)
+                                                .surface
+                                                .withAlpha(153),
                                             spreadRadius: 8,
                                           ),
                                         ],
                                       ),
                                       child: LinearProgressIndicator(
-                                        backgroundColor: ColorScheme.of(
-                                          context,
-                                        ).surface.withAlpha(153),
+                                        backgroundColor: ColorScheme.of(context)
+                                            .surface
+                                            .withAlpha(153),
                                         borderRadius: .all(.circular(2)),
                                         color: ColorScheme.of(context).primary,
                                         value:
@@ -114,9 +114,8 @@ class BookGridTile extends StatelessWidget {
                                       boxShadow: [
                                         BoxShadow(
                                           blurRadius: 8,
-                                          color: ColorScheme.of(
-                                            context,
-                                          ).surface.withAlpha(153),
+                                          color: ColorScheme.of(context).surface
+                                              .withAlpha(153),
                                           spreadRadius: 8,
                                         ),
                                       ],
@@ -134,9 +133,8 @@ class BookGridTile extends StatelessWidget {
                       if (viewModel.selected[index])
                         Positioned.fill(
                           child: Container(
-                            color: ColorScheme.of(
-                              context,
-                            ).surface.withAlpha(128),
+                            color: ColorScheme.of(context).surface
+                                .withAlpha(128),
                             child: Center(
                               child: Icon(
                                 Icons.check_circle,
@@ -177,9 +175,8 @@ class BookGridTile extends StatelessWidget {
                   maxLines: 1,
                   overflow: .ellipsis,
                   text: TextSpan(
-                    style: DefaultTextStyle.of(
-                      context,
-                    ).style.apply(color: ColorScheme.of(context).outline),
+                    style: DefaultTextStyle.of(context).style
+                        .apply(color: ColorScheme.of(context).outline),
                     text: book.pageCount != null
                         ? book.pageCount == 1
                               ? '${book.pageCount} page'

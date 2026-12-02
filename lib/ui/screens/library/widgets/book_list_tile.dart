@@ -3,7 +3,7 @@ import 'dart:io';
 import 'package:material_ui/material_ui.dart';
 import 'package:go_router/go_router.dart';
 
-import '../../../../data/models/book.dart';
+import '../../../../data/models/book/book.dart';
 import '../../../../routing/routes.dart';
 import '../library_view_model.dart';
 import 'book_menu.dart';
@@ -93,9 +93,9 @@ class BookListTile extends StatelessWidget {
                                     ? Image.file(
                                         File(book.cover!),
                                         color: viewModel.selected[index]
-                                            ? ColorScheme.of(
-                                                context,
-                                              ).surfaceBright.withAlpha(128)
+                                            ? ColorScheme.of(context)
+                                                  .surfaceBright
+                                                  .withAlpha(128)
                                             : null,
                                         colorBlendMode: .srcOver,
                                       )
@@ -133,9 +133,8 @@ class BookListTile extends StatelessWidget {
                                   text: TextSpan(
                                     style: TextTheme.of(context).bodyMedium!
                                         .apply(
-                                          color: ColorScheme.of(
-                                            context,
-                                          ).outline,
+                                          color: ColorScheme.of(context)
+                                              .outline,
                                         ),
                                     text: book.author,
                                   ),

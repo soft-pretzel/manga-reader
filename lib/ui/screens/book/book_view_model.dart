@@ -1,6 +1,6 @@
 import 'package:flutter/foundation.dart';
 
-import '../../../data/models/book.dart';
+import '../../../data/models/book/book.dart';
 import '../../../data/repositories/library_repository_old.dart';
 import '../../../utils/command.dart';
 import '../../../utils/result.dart';

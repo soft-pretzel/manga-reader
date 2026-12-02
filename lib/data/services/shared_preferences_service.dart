@@ -1,7 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import '../models/book.dart';
+import '../models/book/book.dart';
 import '../models/settings.dart';
 
 class SharedPreferencesService {

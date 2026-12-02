@@ -39,7 +39,8 @@ class $ServersTable extends Servers with TableInfo<$ServersTable, Server> {
     aliasedName,
     false,
     type: DriftSqlType.dateTime,
-    requiredDuringInsert: true,
+    requiredDuringInsert: false,
+    defaultValue: currentDateAndTime,
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -127,8 +128,6 @@ class $ServersTable extends Servers with TableInfo<$ServersTable, Server> {
         _dateAddedMeta,
         dateAdded.isAcceptableOrUnknown(data['date_added']!, _dateAddedMeta),
       );
-    } else if (isInserting) {
-      context.missing(_dateAddedMeta);
     }
     if (data.containsKey('name')) {
       context.handle(
@@ -213,163 +212,6 @@ class $ServersTable extends Servers with TableInfo<$ServersTable, Server> {
       const EnumIndexConverter<ServerType>(ServerType.values);
 }
 
-class Server extends DataClass implements Insertable<Server> {
-  final int id;
-  final String? apiKey;
-  final DateTime dateAdded;
-  final String name;
-  final String? password;
-  final ServerType type;
-  final String url;
-  final String? username;
-  const Server({
-    required this.id,
-    this.apiKey,
-    required this.dateAdded,
-    required this.name,
-    this.password,
-    required this.type,
-    required this.url,
-    this.username,
-  });
-  @override
-  Map<String, Expression> toColumns(bool nullToAbsent) {
-    final map = <String, Expression>{};
-    map['id'] = Variable<int>(id);
-    if (!nullToAbsent || apiKey != null) {
-      map['api_key'] = Variable<String>(apiKey);
-    }
-    map['date_added'] = Variable<DateTime>(dateAdded);
-    map['name'] = Variable<String>(name);
-    if (!nullToAbsent || password != null) {
-      map['password'] = Variable<String>(password);
-    }
-    {
-      map['type'] = Variable<int>($ServersTable.$convertertype.toSql(type));
-    }
-    map['url'] = Variable<String>(url);
-    if (!nullToAbsent || username != null) {
-      map['username'] = Variable<String>(username);
-    }
-    return map;
-  }
-
-  ServersCompanion toCompanion(bool nullToAbsent) {
-    return ServersCompanion(
-      id: Value(id),
-      apiKey: apiKey == null && nullToAbsent
-          ? const Value.absent()
-          : Value(apiKey),
-      dateAdded: Value(dateAdded),
-      name: Value(name),
-      password: password == null && nullToAbsent
-          ? const Value.absent()
-          : Value(password),
-      type: Value(type),
-      url: Value(url),
-      username: username == null && nullToAbsent
-          ? const Value.absent()
-          : Value(username),
-    );
-  }
-
-  factory Server.fromJson(
-    Map<String, dynamic> json, {
-    ValueSerializer? serializer,
-  }) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return Server(
-      id: serializer.fromJson<int>(json['id']),
-      apiKey: serializer.fromJson<String?>(json['apiKey']),
-      dateAdded: serializer.fromJson<DateTime>(json['dateAdded']),
-      name: serializer.fromJson<String>(json['name']),
-      password: serializer.fromJson<String?>(json['password']),
-      type: $ServersTable.$convertertype.fromJson(
-        serializer.fromJson<int>(json['type']),
-      ),
-      url: serializer.fromJson<String>(json['url']),
-      username: serializer.fromJson<String?>(json['username']),
-    );
-  }
-  @override
-  Map<String, dynamic> toJson({ValueSerializer? serializer}) {
-    serializer ??= driftRuntimeOptions.defaultSerializer;
-    return <String, dynamic>{
-      'id': serializer.toJson<int>(id),
-      'apiKey': serializer.toJson<String?>(apiKey),
-      'dateAdded': serializer.toJson<DateTime>(dateAdded),
-      'name': serializer.toJson<String>(name),
-      'password': serializer.toJson<String?>(password),
-      'type': serializer.toJson<int>($ServersTable.$convertertype.toJson(type)),
-      'url': serializer.toJson<String>(url),
-      'username': serializer.toJson<String?>(username),
-    };
-  }
-
-  Server copyWith({
-    int? id,
-    Value<String?> apiKey = const Value.absent(),
-    DateTime? dateAdded,
-    String? name,
-    Value<String?> password = const Value.absent(),
-    ServerType? type,
-    String? url,
-    Value<String?> username = const Value.absent(),
-  }) => Server(
-    id: id ?? this.id,
-    apiKey: apiKey.present ? apiKey.value : this.apiKey,
-    dateAdded: dateAdded ?? this.dateAdded,
-    name: name ?? this.name,
-    password: password.present ? password.value : this.password,
-    type: type ?? this.type,
-    url: url ?? this.url,
-    username: username.present ? username.value : this.username,
-  );
-  Server copyWithCompanion(ServersCompanion data) {
-    return Server(
-      id: data.id.present ? data.id.value : this.id,
-      apiKey: data.apiKey.present ? data.apiKey.value : this.apiKey,
-      dateAdded: data.dateAdded.present ? data.dateAdded.value : this.dateAdded,
-      name: data.name.present ? data.name.value : this.name,
-      password: data.password.present ? data.password.value : this.password,
-      type: data.type.present ? data.type.value : this.type,
-      url: data.url.present ? data.url.value : this.url,
-      username: data.username.present ? data.username.value : this.username,
-    );
-  }
-
-  @override
-  String toString() {
-    return (StringBuffer('Server(')
-          ..write('id: $id, ')
-          ..write('apiKey: $apiKey, ')
-          ..write('dateAdded: $dateAdded, ')
-          ..write('name: $name, ')
-          ..write('password: $password, ')
-          ..write('type: $type, ')
-          ..write('url: $url, ')
-          ..write('username: $username')
-          ..write(')'))
-        .toString();
-  }
-
-  @override
-  int get hashCode =>
-      Object.hash(id, apiKey, dateAdded, name, password, type, url, username);
-  @override
-  bool operator ==(Object other) =>
-      identical(this, other) ||
-      (other is Server &&
-          other.id == this.id &&
-          other.apiKey == this.apiKey &&
-          other.dateAdded == this.dateAdded &&
-          other.name == this.name &&
-          other.password == this.password &&
-          other.type == this.type &&
-          other.url == this.url &&
-          other.username == this.username);
-}
-
 class ServersCompanion extends UpdateCompanion<Server> {
   final Value<int> id;
   final Value<String?> apiKey;
@@ -392,14 +234,13 @@ class ServersCompanion extends UpdateCompanion<Server> {
   ServersCompanion.insert({
     this.id = const Value.absent(),
     this.apiKey = const Value.absent(),
-    required DateTime dateAdded,
+    this.dateAdded = const Value.absent(),
     required String name,
     this.password = const Value.absent(),
     required ServerType type,
     required String url,
     this.username = const Value.absent(),
-  }) : dateAdded = Value(dateAdded),
-       name = Value(name),
+  }) : name = Value(name),
        type = Value(type),
        url = Value(url);
   static Insertable<Server> custom({
@@ -508,7 +349,7 @@ abstract class _$Database extends GeneratedDatabase {
 typedef $$ServersTableCreateCompanionBuilder = ServersCompanion Function({
   Value<int> id,
   Value<String?> apiKey,
-  required DateTime dateAdded,
+  Value<DateTime> dateAdded,
   required String name,
   Value<String?> password,
   required ServerType type,
@@ -710,7 +551,7 @@ class $$ServersTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String?> apiKey = const Value.absent(),
-                required DateTime dateAdded,
+                Value<DateTime> dateAdded = const Value.absent(),
                 required String name,
                 Value<String?> password = const Value.absent(),
                 required ServerType type,
