@@ -1,8 +1,7 @@
-import '../../../../utils/result.dart';
-import '../entities/server_entity.dart';
+import '../entities/server.dart';
 
 abstract class ServerRepository {
-  Future<Result<ServerEntity>> addServer({
+  Future<Server> addServer({
     String? apiKey,
     required String name,
     String? password,
@@ -10,8 +9,8 @@ abstract class ServerRepository {
     required String url,
     String? username,
   });
-  // Future<Result<void>> deleteServer(int id);
+  Future<int> deleteServer(int id);
   // Future<Result<ServerEntity>> getServer(int id);
   // Future<Result<void>> updateServer(ServerEntity server);
-  Future<Result<Stream<List<ServerEntity>>>> watchAllServers();
+  Stream<List<Server>> watchAllServers();
 }

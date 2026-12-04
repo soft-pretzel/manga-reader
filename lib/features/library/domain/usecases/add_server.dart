@@ -1,5 +1,4 @@
-import '../../../../utils/result.dart';
-import '../entities/server_entity.dart';
+import '../entities/server.dart';
 import '../repositories/server_repository.dart';
 
 class AddServer {
@@ -7,7 +6,7 @@ class AddServer {
 
   const AddServer(this.repository);
 
-  Future<Result<ServerEntity>> call({
+  Future<Server> call({
     String? apiKey,
     required String name,
     String? password,

@@ -1,5 +1,4 @@
-import '../../../../utils/result.dart';
-import '../entities/server_entity.dart';
+import '../entities/server.dart';
 import '../repositories/server_repository.dart';
 
 class WatchAllServers {
@@ -7,7 +6,7 @@ class WatchAllServers {
 
   const WatchAllServers(this.repository);
 
-  Future<Result<Stream<List<ServerEntity>>>> call() async {
-    return await repository.watchAllServers();
+  Stream<List<Server>> call() {
+    return repository.watchAllServers();
   }
 }

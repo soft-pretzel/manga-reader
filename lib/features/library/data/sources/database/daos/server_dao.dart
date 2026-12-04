@@ -1,7 +1,6 @@
 import 'package:drift/drift.dart';
 
 import '../../../../../../core/database/database.dart';
-import '../../../../../../utils/result.dart';
 import '../../../models/server_model.dart';
 import '../tables/server_table.dart';
 
@@ -11,19 +10,17 @@ part 'server_dao.g.dart';
 class ServerDao extends DatabaseAccessor<Database> with _$ServerDaoMixin {
   ServerDao(super.attachedDatabase);
 
-  Future<Result<ServerModel>> addServer(ServersCompanion server) async {
-    try {
-      return Result.ok(await into(servers).insertReturning(server));
-    } on Exception catch (e) {
-      return Result.error(e);
-    }
+  Future<ServerModel> addServer(ServersCompanion server) async {
+    return await into(servers).insertReturning(server);
   }
 
-  Future<Result<Stream<List<ServerModel>>>> watchAllServers() async {
-    try {
-      return Result.ok(select(servers).watch());
-    } on Exception catch (e) {
-      return Result.error(e);
-    }
+  Future<int> deleteServer(int id) async {
+    return await (delete(
+      servers,
+    )..where((server) => server.id.equals(id))).go();
+  }
+
+  Stream<List<ServerModel>> watchAllServers() {
+    return select(servers).watch();
   }
 }

@@ -1,54 +1,17 @@
-import 'package:dynamic_color/dynamic_color.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:provider/provider.dart';
 
-import 'data/providers.dart';
-import 'routing/router.dart';
-import 'ui/themes/theme_provider.dart';
+import 'core/routing/router.dart';
 
 void main() {
-  runApp(
-    ChangeNotifierProvider(create: (_) => ThemeProvider(), child: MainApp()),
-  );
+  runApp(const ProviderScope(child: MainApp()));
 }
 
-class MainApp extends StatelessWidget {
+class MainApp extends ConsumerWidget {
   const MainApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
-    final themeProvider = Provider.of<ThemeProvider>(context);
-    return MultiProvider(
-      providers: providers,
-      child: DynamicColorBuilder(
-        builder: (lightDynamic, darkDynamic) {
-          ColorScheme lightColorScheme;
-          ColorScheme darkColorScheme;
-          if (lightDynamic != null &&
-              darkDynamic != null &&
-              themeProvider.dynamicMode) {
-            lightColorScheme = lightDynamic.harmonized();
-            darkColorScheme = darkDynamic.harmonized();
-          } else {
-            lightColorScheme = ColorScheme.fromSeed(
-              seedColor: themeProvider.color,
-            );
-            darkColorScheme = ColorScheme.fromSeed(
-              brightness: Brightness.dark,
-              seedColor: themeProvider.color,
-            );
-          }
-          if (themeProvider.oledDarkMode) {
-            darkColorScheme = darkColorScheme.copyWith(surface: Colors.black);
-          }
-          return MaterialApp.router(
-            theme: ThemeData(colorScheme: lightColorScheme),
-            darkTheme: ThemeData(colorScheme: darkColorScheme),
-            themeMode: themeProvider.mode,
-            routerConfig: router,
-          );
-        },
-      ),
-    );
+  Widget build(BuildContext context, WidgetRef ref) {
+    return MaterialApp.router(routerConfig: router);
   }
 }

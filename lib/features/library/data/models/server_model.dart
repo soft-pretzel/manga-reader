@@ -1,4 +1,4 @@
-import '../../domain/entities/server_entity.dart';
+import '../../domain/entities/server.dart';
 
 class ServerModel {
   final int? id;
@@ -21,7 +21,7 @@ class ServerModel {
     this.username,
   });
 
-  ServerEntity toEntity() => ServerEntity(
+  Server toEntity() => Server(
     id: id,
     apiKey: apiKey,
     dateAdded: dateAdded,
@@ -32,7 +32,7 @@ class ServerModel {
     username: username,
   );
 
-  factory ServerModel.fromEntity(ServerEntity entity) => ServerModel(
+  factory ServerModel.fromEntity(Server entity) => ServerModel(
     id: entity.id,
     apiKey: entity.apiKey,
     dateAdded: entity.dateAdded,
