@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/providers/providers.dart';
+import '../providers/server_providers.dart';
 
 class LibraryPage extends ConsumerWidget {
   LibraryPage({super.key});
@@ -10,7 +10,7 @@ class LibraryPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final servers = ref.watch(watchAllServersProvider);
+    final serverStream = ref.watch(watchAllServersProvider);
     return Column(
       children: [
         AppBar(
@@ -19,16 +19,14 @@ class LibraryPage extends ConsumerWidget {
               controller: _menuController,
               menuChildren: [
                 MenuItemButton(
-                  onPressed: () {
-                    ref.watch(
-                      addServerProvider(
-                        name: 'Test',
-                        type: .kavita,
-                        url: 'https://example.com',
-                      ),
-                    );
-                  },
-                  child: Text('Add server'),
+                  onPressed: () => ref.read(
+                    addServerProvider(
+                      name: 'Test',
+                      type: .kavita,
+                      url: 'https://example.com',
+                    ),
+                  ),
+                  child: const Text('Add server'),
                 ),
               ],
               child: IconButton(
@@ -40,27 +38,23 @@ class LibraryPage extends ConsumerWidget {
           title: const Text('Library'),
         ),
         Expanded(
-          child: switch (servers) {
-            AsyncValue(:final value?) => ListView.builder(
+          child: serverStream.when(
+            data: (servers) => ListView.builder(
               itemBuilder: (context, index) {
-                final server = value[index];
+                final server = servers[index];
                 return ListTile(
                   title: Text(server.name),
                   trailing: IconButton(
-                    onPressed: () {
-                      ref.watch(deleteServerProvider(server.id!));
-                    },
+                    onPressed: () => ref.read(deleteServerProvider(server.id!)),
                     icon: const Icon(Icons.close_rounded),
                   ),
                 );
               },
-              itemCount: value.length,
+              itemCount: servers.length,
             ),
-            AsyncValue(error: != null) => Center(
-              child: Text('Error: ${servers.error}'),
-            ),
-            AsyncValue() => const Center(child: CircularProgressIndicator()),
-          },
+            error: (error, _) => Center(child: Text('Error: $error')),
+            loading: () => const Center(child: CircularProgressIndicator()),
+          ),
         ),
       ],
     );
