@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/entities/server.dart';
-import '../providers/server_providers.dart';
+import '../../domain/entities/server/server.dart';
+import '../providers/server/server_providers.dart';
 
 class ServerListTile extends ConsumerWidget {
   final Server server;

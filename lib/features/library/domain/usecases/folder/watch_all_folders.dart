@@ -1,4 +1,4 @@
-import '../../entities/folder.dart';
+import '../../entities/folder/folder.dart';
 import '../../repositories/folder_repository.dart';
 
 class WatchAllFolders {

@@ -4,8 +4,8 @@ import 'dart:math';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/entities/folder.dart';
-import '../providers/folder_providers.dart';
+import '../../domain/entities/folder/folder.dart';
+import '../providers/folder/folder_providers.dart';
 
 class FolderListTile extends ConsumerWidget {
   final Folder folder;

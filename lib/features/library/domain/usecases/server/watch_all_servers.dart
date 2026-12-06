@@ -1,4 +1,4 @@
-import '../../entities/server.dart';
+import '../../entities/server/server.dart';
 import '../../repositories/server_repository.dart';
 
 class WatchAllServers {

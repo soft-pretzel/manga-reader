@@ -1,9 +1,9 @@
 import 'package:drift/drift.dart';
 
 import '../../../../core/database/database.dart';
-import '../../domain/entities/server.dart';
+import '../../domain/entities/server/server.dart';
 import '../../domain/repositories/server_repository.dart';
-import '../sources/database/daos/server_dao.dart';
+import '../sources/server/server_dao.dart';
 
 class ServerRepositoryImpl implements ServerRepository {
   final ServerDao dao;

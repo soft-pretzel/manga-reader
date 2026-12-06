@@ -1,11 +1,11 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/entities/folder.dart';
-import '../../domain/entities/server.dart';
-import '../providers/folder_providers.dart';
-import '../providers/library_item_providers.dart';
-import '../providers/server_providers.dart';
+import '../../domain/entities/folder/folder.dart';
+import '../../domain/entities/server/server.dart';
+import '../providers/folder/folder_providers.dart';
+import '../providers/library_item/library_item_providers.dart';
+import '../providers/server/server_providers.dart';
 import '../widgets/folder_list_tile.dart';
 import '../widgets/server_list_tile.dart';
 

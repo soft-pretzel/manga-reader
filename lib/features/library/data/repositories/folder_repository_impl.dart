@@ -1,7 +1,7 @@
-import '../../domain/entities/folder.dart';
+import '../../domain/entities/folder/folder.dart';
 import '../../domain/repositories/folder_repository.dart';
-import '../sources/database/daos/folder_dao.dart';
-import '../sources/folder_data_source.dart';
+import '../sources/folder/folder_dao.dart';
+import '../sources/folder/folder_data_source.dart';
 
 class FolderRepositoryImpl implements FolderRepository {
   final FolderDao dao;
