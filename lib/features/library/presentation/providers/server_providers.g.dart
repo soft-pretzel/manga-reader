@@ -170,7 +170,7 @@ final class AddServerProvider
   }
 }
 
-String _$addServerHash() => r'34ac36ec860ecb55c34346094f8a94dad106fa62';
+String _$addServerHash() => r'ecc6aba46979b74caa7cf4eff86c7e88e273c207';
 
 final class AddServerFamily extends $Family
     with
@@ -266,7 +266,7 @@ final class DeleteServerProvider
   }
 }
 
-String _$deleteServerHash() => r'a1a56e20bafb51c7fef3d2aa524d0c2451d6d726';
+String _$deleteServerHash() => r'bba7be90c17997d881d746e3ec3ddaa4b5ea2ac5';
 
 final class DeleteServerFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<int>, int> {
@@ -285,42 +285,3 @@ final class DeleteServerFamily extends $Family
   @override
   String toString() => r'deleteServerProvider';
 }
-
-@ProviderFor(watchAllServers)
-final watchAllServersProvider = WatchAllServersProvider._();
-
-final class WatchAllServersProvider
-    extends
-        $FunctionalProvider<
-          AsyncValue<List<Server>>,
-          List<Server>,
-          Stream<List<Server>>
-        >
-    with $FutureModifier<List<Server>>, $StreamProvider<List<Server>> {
-  WatchAllServersProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'watchAllServersProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$watchAllServersHash();
-
-  @$internal
-  @override
-  $StreamProviderElement<List<Server>> $createElement(
-    $ProviderPointer pointer,
-  ) => $StreamProviderElement(pointer);
-
-  @override
-  Stream<List<Server>> create(Ref ref) {
-    return watchAllServers(ref);
-  }
-}
-
-String _$watchAllServersHash() => r'9c3ec553ac63abff00c6d769e58923bcbd89f206';

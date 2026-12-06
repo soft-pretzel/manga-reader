@@ -12,13 +12,9 @@ dependencies:
   material_ui: ^1.1.0
   path_provider: ^2.1.6
   dynamic_color: ^2.1.0
-  provider: ^6.1.5+1
   go_router: ^18.1.4
   unseal: ^1.3.0
   shared_preferences: ^2.5.6
-  sqflite: ^2.4.6
-  http: ^1.6.0
-  uuid: ^4.6.0
   file_picker: ^13.4.0
   saf_util: ^3.1.1
   saf_stream: ^4.0.3
@@ -26,7 +22,6 @@ dependencies:
   screen_brightness: ^2.1.11
   url_launcher: ^6.3.3
   filesize: ^2.0.1
-  xml: ^7.1.0
   freezed_annotation: ^3.1.0
   json_annotation: ^4.12.0
   drift: ^2.35.4

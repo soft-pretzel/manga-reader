@@ -5,9 +5,8 @@ import '../../data/repositories/server_repository_impl.dart';
 import '../../data/sources/database/daos/server_dao.dart';
 import '../../domain/entities/server.dart';
 import '../../domain/repositories/server_repository.dart';
-import '../../domain/usecases/add_server.dart';
-import '../../domain/usecases/delete_server.dart';
-import '../../domain/usecases/watch_all_servers.dart';
+import '../../domain/usecases/server/add_server.dart';
+import '../../domain/usecases/server/delete_server.dart';
 
 part 'server_providers.g.dart';
 
@@ -33,9 +32,7 @@ Future<Server> addServer(
   required String url,
   String? username,
 }) {
-  final serverRepository = ref.watch(serverRepositoryProvider);
-  final addServer = AddServer(serverRepository);
-  return addServer(
+  return AddServer(ref.watch(serverRepositoryProvider))(
     apiKey: apiKey,
     name: name,
     password: password,
@@ -47,14 +44,5 @@ Future<Server> addServer(
 
 @riverpod
 Future<int> deleteServer(Ref ref, int id) {
-  final serverRepository = ref.watch(serverRepositoryProvider);
-  final deleteServer = DeleteServer(serverRepository);
-  return deleteServer(id);
-}
-
-@riverpod
-Stream<List<Server>> watchAllServers(Ref ref) {
-  final serverRepository = ref.watch(serverRepositoryProvider);
-  final watchAllServers = WatchAllServers(serverRepository);
-  return watchAllServers();
+  return DeleteServer(ref.watch(serverRepositoryProvider))(id);
 }

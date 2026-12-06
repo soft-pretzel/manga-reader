@@ -2,7 +2,7 @@ import 'package:drift/drift.dart';
 
 import '../../../../../../core/database/database.dart';
 import '../../../models/server_model.dart';
-import '../tables/server_table.dart';
+import '../tables/servers_table.dart';
 
 part 'server_dao.g.dart';
 

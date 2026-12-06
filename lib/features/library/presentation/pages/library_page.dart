@@ -1,7 +1,13 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../domain/entities/folder.dart';
+import '../../domain/entities/server.dart';
+import '../providers/folder_providers.dart';
+import '../providers/library_item_providers.dart';
 import '../providers/server_providers.dart';
+import '../widgets/folder_list_tile.dart';
+import '../widgets/server_list_tile.dart';
 
 class LibraryPage extends ConsumerWidget {
   LibraryPage({super.key});
@@ -10,7 +16,7 @@ class LibraryPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final serverStream = ref.watch(watchAllServersProvider);
+    final stream = ref.watch(watchAllLibraryItemsProvider);
     return Column(
       children: [
         AppBar(
@@ -21,12 +27,16 @@ class LibraryPage extends ConsumerWidget {
                 MenuItemButton(
                   onPressed: () => ref.read(
                     addServerProvider(
-                      name: 'Test',
+                      name: 'Server',
                       type: .kavita,
                       url: 'https://example.com',
                     ),
                   ),
                   child: const Text('Add server'),
+                ),
+                MenuItemButton(
+                  onPressed: () => ref.read(addFolderProvider),
+                  child: const Text('Add folder'),
                 ),
               ],
               child: IconButton(
@@ -38,20 +48,26 @@ class LibraryPage extends ConsumerWidget {
           title: const Text('Library'),
         ),
         Expanded(
-          child: serverStream.when(
-            data: (servers) => ListView.builder(
-              itemBuilder: (context, index) {
-                final server = servers[index];
-                return ListTile(
-                  title: Text(server.name),
-                  trailing: IconButton(
-                    onPressed: () => ref.read(deleteServerProvider(server.id!)),
-                    icon: const Icon(Icons.close_rounded),
-                  ),
-                );
-              },
-              itemCount: servers.length,
-            ),
+          child: stream.when(
+            data: (items) {
+              if (items.isEmpty) {
+                return const Center(child: Text('Library is empty'));
+              }
+              return ListView.builder(
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  switch (items[index].runtimeType) {
+                    case Folder:
+                      return FolderListTile(folder: item as Folder);
+                    case Server:
+                      return ServerListTile(server: item as Server);
+                    default:
+                      return null;
+                  }
+                },
+                itemCount: items.length,
+              );
+            },
             error: (error, _) => Center(child: Text('Error: $error')),
             loading: () => const Center(child: CircularProgressIndicator()),
           ),

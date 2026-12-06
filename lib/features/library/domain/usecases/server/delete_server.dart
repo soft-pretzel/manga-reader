@@ -1,4 +1,4 @@
-import '../repositories/server_repository.dart';
+import '../../repositories/server_repository.dart';
 
 class DeleteServer {
   final ServerRepository repository;

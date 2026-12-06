@@ -1,5 +1,5 @@
-import '../entities/server.dart';
-import '../repositories/server_repository.dart';
+import '../../entities/server.dart';
+import '../../repositories/server_repository.dart';
 
 class AddServer {
   final ServerRepository repository;
