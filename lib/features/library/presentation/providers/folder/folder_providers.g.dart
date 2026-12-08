@@ -111,6 +111,81 @@ final class DeleteFolderFamily extends $Family
   String toString() => r'deleteFolderProvider';
 }
 
+@ProviderFor(folderCovers)
+final folderCoversProvider = FolderCoversFamily._();
+
+final class FolderCoversProvider
+    extends
+        $FunctionalProvider<
+          AsyncValue<List<String>>,
+          List<String>,
+          FutureOr<List<String>>
+        >
+    with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
+  FolderCoversProvider._({
+    required FolderCoversFamily super.from,
+    required int super.argument,
+  }) : super(
+         retry: null,
+         name: r'folderCoversProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$folderCoversHash();
+
+  @override
+  String toString() {
+    return r'folderCoversProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<List<String>> $createElement(
+    $ProviderPointer pointer,
+  ) => $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<List<String>> create(Ref ref) {
+    final argument = this.argument as int;
+    return folderCovers(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is FolderCoversProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$folderCoversHash() => r'95cce108ece6ce81bf7d9f17185142c4a3d88217';
+
+final class FolderCoversFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<List<String>>, int> {
+  FolderCoversFamily._()
+    : super(
+        retry: null,
+        name: r'folderCoversProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  FolderCoversProvider call(int id) =>
+      FolderCoversProvider._(argument: id, from: this);
+
+  @override
+  String toString() => r'folderCoversProvider';
+}
+
 @ProviderFor(folderDataSource)
 final folderDataSourceProvider = FolderDataSourceProvider._();
 

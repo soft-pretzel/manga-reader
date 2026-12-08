@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../domain/entities/server/server.dart';
+import 'library_list_tile.dart';
 
 class ServerListTile extends ConsumerWidget {
   final Server server;
@@ -10,13 +11,14 @@ class ServerListTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ListTile(
+    return LibraryListTile(
       title: Text(server.name),
-      trailing: Text(
-        'Server',
-        style: TextTheme.of(context).bodyMedium!
-            .apply(color: ColorScheme.of(context).outline),
-      ),
+      subtitle: Text(switch (server.type) {
+        .kavita => 'Kavita',
+        .opds => 'OPDS',
+        .stump => 'Stump',
+      }),
+      trailing: const Icon(Icons.keyboard_arrow_right_rounded),
     );
   }
 }

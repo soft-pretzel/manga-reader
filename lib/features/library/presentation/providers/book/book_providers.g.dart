@@ -58,7 +58,7 @@ final class BookCoverProvider
   }
 }
 
-String _$bookCoverHash() => r'48f5ebc2c34f16223c81f4ca9000e0bec49f22be';
+String _$bookCoverHash() => r'27b763f185c842eb9320461e599e76f04c6404b7';
 
 final class BookCoverFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<String>, Book> {

@@ -33,6 +33,17 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
     requiredDuringInsert: false,
     defaultValue: currentDateAndTime,
   );
+  static const VerificationMeta _itemCountMeta = const VerificationMeta(
+    'itemCount',
+  );
+  @override
+  late final GeneratedColumn<int> itemCount = GeneratedColumn<int>(
+    'item_count',
+    aliasedName,
+    true,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+  );
   static const VerificationMeta _lastModifiedMeta = const VerificationMeta(
     'lastModified',
   );
@@ -81,6 +92,7 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
   List<GeneratedColumn> get $columns => [
     id,
     dateAdded,
+    itemCount,
     lastModified,
     name,
     parentId,
@@ -105,6 +117,12 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
       context.handle(
         _dateAddedMeta,
         dateAdded.isAcceptableOrUnknown(data['date_added']!, _dateAddedMeta),
+      );
+    }
+    if (data.containsKey('item_count')) {
+      context.handle(
+        _itemCountMeta,
+        itemCount.isAcceptableOrUnknown(data['item_count']!, _itemCountMeta),
       );
     }
     if (data.containsKey('last_modified')) {
@@ -155,6 +173,10 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}date_added'],
       )!,
+      itemCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}item_count'],
+      ),
       lastModified: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_modified'],
@@ -183,6 +205,7 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
 class FoldersCompanion extends UpdateCompanion<FolderModel> {
   final Value<int> id;
   final Value<DateTime> dateAdded;
+  final Value<int?> itemCount;
   final Value<DateTime?> lastModified;
   final Value<String> name;
   final Value<int?> parentId;
@@ -190,6 +213,7 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
   const FoldersCompanion({
     this.id = const Value.absent(),
     this.dateAdded = const Value.absent(),
+    this.itemCount = const Value.absent(),
     this.lastModified = const Value.absent(),
     this.name = const Value.absent(),
     this.parentId = const Value.absent(),
@@ -198,6 +222,7 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
   FoldersCompanion.insert({
     this.id = const Value.absent(),
     this.dateAdded = const Value.absent(),
+    this.itemCount = const Value.absent(),
     this.lastModified = const Value.absent(),
     required String name,
     this.parentId = const Value.absent(),
@@ -207,6 +232,7 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
   static Insertable<FolderModel> custom({
     Expression<int>? id,
     Expression<DateTime>? dateAdded,
+    Expression<int>? itemCount,
     Expression<DateTime>? lastModified,
     Expression<String>? name,
     Expression<int>? parentId,
@@ -215,6 +241,7 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (dateAdded != null) 'date_added': dateAdded,
+      if (itemCount != null) 'item_count': itemCount,
       if (lastModified != null) 'last_modified': lastModified,
       if (name != null) 'name': name,
       if (parentId != null) 'parent_id': parentId,
@@ -225,6 +252,7 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
   FoldersCompanion copyWith({
     Value<int>? id,
     Value<DateTime>? dateAdded,
+    Value<int?>? itemCount,
     Value<DateTime?>? lastModified,
     Value<String>? name,
     Value<int?>? parentId,
@@ -233,6 +261,7 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
     return FoldersCompanion(
       id: id ?? this.id,
       dateAdded: dateAdded ?? this.dateAdded,
+      itemCount: itemCount ?? this.itemCount,
       lastModified: lastModified ?? this.lastModified,
       name: name ?? this.name,
       parentId: parentId ?? this.parentId,
@@ -248,6 +277,9 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
     }
     if (dateAdded.present) {
       map['date_added'] = Variable<DateTime>(dateAdded.value);
+    }
+    if (itemCount.present) {
+      map['item_count'] = Variable<int>(itemCount.value);
     }
     if (lastModified.present) {
       map['last_modified'] = Variable<DateTime>(lastModified.value);
@@ -269,6 +301,7 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
     return (StringBuffer('FoldersCompanion(')
           ..write('id: $id, ')
           ..write('dateAdded: $dateAdded, ')
+          ..write('itemCount: $itemCount, ')
           ..write('lastModified: $lastModified, ')
           ..write('name: $name, ')
           ..write('parentId: $parentId, ')
@@ -1050,6 +1083,7 @@ abstract class _$Database extends GeneratedDatabase {
 typedef $$FoldersTableCreateCompanionBuilder = FoldersCompanion Function({
   Value<int> id,
   Value<DateTime> dateAdded,
+  Value<int?> itemCount,
   Value<DateTime?> lastModified,
   required String name,
   Value<int?> parentId,
@@ -1058,6 +1092,7 @@ typedef $$FoldersTableCreateCompanionBuilder = FoldersCompanion Function({
 typedef $$FoldersTableUpdateCompanionBuilder = FoldersCompanion Function({
   Value<int> id,
   Value<DateTime> dateAdded,
+  Value<int?> itemCount,
   Value<DateTime?> lastModified,
   Value<String> name,
   Value<int?> parentId,
@@ -1120,6 +1155,11 @@ class $$FoldersTableFilterComposer extends Composer<_$Database, $FoldersTable> {
 
   ColumnFilters<DateTime> get dateAdded => $composableBuilder(
     column: $table.dateAdded,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get itemCount => $composableBuilder(
+    column: $table.itemCount,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1206,6 +1246,11 @@ class $$FoldersTableOrderingComposer
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get itemCount => $composableBuilder(
+    column: $table.itemCount,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get lastModified => $composableBuilder(
     column: $table.lastModified,
     builder: (column) => ColumnOrderings(column),
@@ -1259,6 +1304,9 @@ class $$FoldersTableAnnotationComposer
 
   GeneratedColumn<DateTime> get dateAdded =>
       $composableBuilder(column: $table.dateAdded, builder: (column) => column);
+
+  GeneratedColumn<int> get itemCount =>
+      $composableBuilder(column: $table.itemCount, builder: (column) => column);
 
   GeneratedColumn<DateTime> get lastModified => $composableBuilder(
     column: $table.lastModified,
@@ -1350,6 +1398,7 @@ class $$FoldersTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
+                Value<int?> itemCount = const Value.absent(),
                 Value<DateTime?> lastModified = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<int?> parentId = const Value.absent(),
@@ -1357,6 +1406,7 @@ class $$FoldersTableTableManager
               }) => FoldersCompanion(
                 id: id,
                 dateAdded: dateAdded,
+                itemCount: itemCount,
                 lastModified: lastModified,
                 name: name,
                 parentId: parentId,
@@ -1366,6 +1416,7 @@ class $$FoldersTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
+                Value<int?> itemCount = const Value.absent(),
                 Value<DateTime?> lastModified = const Value.absent(),
                 required String name,
                 Value<int?> parentId = const Value.absent(),
@@ -1373,6 +1424,7 @@ class $$FoldersTableTableManager
               }) => FoldersCompanion.insert(
                 id: id,
                 dateAdded: dateAdded,
+                itemCount: itemCount,
                 lastModified: lastModified,
                 name: name,
                 parentId: parentId,

@@ -3,6 +3,7 @@ import '../../../domain/entities/folder/folder.dart';
 class FolderModel {
   final int? id;
   final DateTime dateAdded;
+  final int? itemCount;
   final DateTime? lastModified;
   final String name;
   final int? parentId;
@@ -11,6 +12,7 @@ class FolderModel {
   const FolderModel({
     this.id,
     required this.dateAdded,
+    this.itemCount,
     this.lastModified,
     required this.name,
     this.parentId,
@@ -20,6 +22,7 @@ class FolderModel {
   Folder toEntity() => Folder(
     id: id,
     dateAdded: dateAdded,
+    itemCount: itemCount,
     lastModified: lastModified,
     name: name,
     parentId: parentId,
@@ -29,6 +32,7 @@ class FolderModel {
   factory FolderModel.fromEntity(Folder entity) => FolderModel(
     id: entity.id,
     dateAdded: entity.dateAdded,
+    itemCount: entity.itemCount,
     lastModified: entity.lastModified,
     name: entity.name,
     parentId: entity.parentId,

@@ -51,7 +51,7 @@ abstract mixin class $FolderCopyWith<$Res>  {
   factory $FolderCopyWith(Folder value, $Res Function(Folder) _then) = _$FolderCopyWithImpl;
 @useResult
 $Res call({
- int? id, Future<List<String>>? covers, DateTime dateAdded, Future<int>? itemCount, DateTime? lastModified, String name, int? parentId, String path
+ int? id, Future<List<String>>? covers, DateTime dateAdded, int? itemCount, DateTime? lastModified, String name, int? parentId, String path
 });
 
 
@@ -74,7 +74,7 @@ id: freezed == id ? _self.id : id // ignore: cast_nullable_to_non_nullable
 as int?,covers: freezed == covers ? _self.covers : covers // ignore: cast_nullable_to_non_nullable
 as Future<List<String>>?,dateAdded: null == dateAdded ? _self.dateAdded : dateAdded // ignore: cast_nullable_to_non_nullable
 as DateTime,itemCount: freezed == itemCount ? _self.itemCount : itemCount // ignore: cast_nullable_to_non_nullable
-as Future<int>?,lastModified: freezed == lastModified ? _self.lastModified : lastModified // ignore: cast_nullable_to_non_nullable
+as int?,lastModified: freezed == lastModified ? _self.lastModified : lastModified // ignore: cast_nullable_to_non_nullable
 as DateTime?,name: null == name ? _self.name : name // ignore: cast_nullable_to_non_nullable
 as String,parentId: freezed == parentId ? _self.parentId : parentId // ignore: cast_nullable_to_non_nullable
 as int?,path: null == path ? _self.path : path // ignore: cast_nullable_to_non_nullable

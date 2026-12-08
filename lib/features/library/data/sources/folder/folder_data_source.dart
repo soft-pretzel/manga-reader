@@ -30,18 +30,23 @@ class FolderDataSource extends DatabaseAccessor<Database>
     String path,
     int? parentId,
   ) async {
+    int itemCount;
     DateTime lastModified;
     String name;
     if (Platform.isAndroid) {
-      final stat = (await SafUtil().stat(path, true))!;
+      final safUtil = SafUtil();
+      final stat = (await safUtil.stat(path, true))!;
+      itemCount = (await safUtil.list(path)).length;
       lastModified = DateTime.fromMillisecondsSinceEpoch(stat.lastModified);
       name = stat.name;
     } else {
       final dir = Directory(path);
+      itemCount = dir.listSync(followLinks: false).length;
       lastModified = dir.statSync().modified;
       name = path.split(Platform.pathSeparator).last;
     }
     return FoldersCompanion(
+      itemCount: Value(itemCount),
       lastModified: Value(lastModified),
       name: Value(name),
       parentId: Value.absentIfNull(parentId),
@@ -55,9 +60,9 @@ class FolderDataSource extends DatabaseAccessor<Database>
     )..where((folder) => folder.id.equals(id))).go();
   }
 
-  Future<List<String>> getFolderCovers(FolderModel folder) async {
+  Future<List<String>> getFolderCovers(int id) async {
     List<String> covers = [];
-    final items = await getFolderItems(folder.id!);
+    final items = await getFolderItems(id);
     for (int i = 0; i < 3; i++) {
       final item = items.elementAtOrNull(i);
       if (item != null) {
@@ -70,9 +75,7 @@ class FolderDataSource extends DatabaseAccessor<Database>
           }
         } else {
           item as Folder;
-          covers.add(
-            (await getFolderCovers(FolderModel.fromEntity(item))).first,
-          );
+          covers.add((await getFolderCovers(item.id!)).first);
         }
       }
     }
@@ -90,16 +93,6 @@ class FolderDataSource extends DatabaseAccessor<Database>
           .toList();
     }
     return files;
-  }
-
-  Future<int> getFolderItemCount(String path) async {
-    int itemCount;
-    if (Platform.isAndroid) {
-      itemCount = (await SafUtil().list(path)).length;
-    } else {
-      itemCount = Directory(path).listSync(followLinks: false).length;
-    }
-    return itemCount;
   }
 
   Future<List<LibraryItem>> getFolderItems(int id) async {
@@ -136,12 +129,7 @@ class FolderDataSource extends DatabaseAccessor<Database>
               ? folder.parentId.equals(parentId)
               : folder.parentId.isNull(),
         ))
-        .map((model) {
-          return model.toEntity().copyWith(
-            covers: getFolderCovers(model),
-            itemCount: getFolderItemCount(model.path),
-          );
-        })
+        .map((model) => model.toEntity())
         .watch();
   }
 }

@@ -6,6 +6,7 @@ import 'folder_model.dart';
 class Folders extends Table {
   IntColumn get id => integer().autoIncrement()();
   DateTimeColumn get dateAdded => dateTime().withDefault(currentDateAndTime)();
+  IntColumn get itemCount => integer().nullable()();
   DateTimeColumn get lastModified => dateTime().nullable()();
   TextColumn get name => text()();
   IntColumn get parentId =>

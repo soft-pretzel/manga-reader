@@ -80,7 +80,7 @@ class LibraryPage extends ConsumerWidget {
                 return const Center(child: Text('Library is empty'));
               }
               return Material(
-                child: ListView.builder(
+                child: ListView.separated(
                   itemBuilder: (context, index) {
                     final item = items[index];
                     switch (item.runtimeType) {
@@ -95,6 +95,7 @@ class LibraryPage extends ConsumerWidget {
                     }
                   },
                   itemCount: items.length,
+                  separatorBuilder: (_, _) => const Divider(height: 0),
                 ),
               );
             },

@@ -30,6 +30,11 @@ class FolderRepositoryImpl implements FolderRepository {
   }
 
   @override
+  Future<List<String>> getFolderCovers(int id) async {
+    return await folderDataSource.getFolderCovers(id);
+  }
+
+  @override
   Future<void> parseFolder(Folder folder) async {
     final files = await folderDataSource.getFolderFiles(folder.path);
     for (final file in files) {

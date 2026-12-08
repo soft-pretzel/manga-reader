@@ -10,7 +10,7 @@ import '../../../domain/usecases/book/get_book_cover.dart';
 part 'book_providers.g.dart';
 
 @riverpod
-Future<String> bookCover(Ref ref, Book book) {
+Future<String> bookCover(Ref ref, Book book) async {
   return GetBookCover(ref.watch(bookRepositoryProvider))(book);
 }
 

@@ -7,6 +7,7 @@ import '../../../domain/entities/folder/folder.dart';
 import '../../../domain/repositories/folder_repository.dart';
 import '../../../domain/usecases/folder/add_folder.dart';
 import '../../../domain/usecases/folder/delete_folder.dart';
+import '../../../domain/usecases/folder/get_folder_covers.dart';
 import '../../../domain/usecases/folder/parse_folder.dart';
 import '../book/book_providers.dart';
 
@@ -20,6 +21,11 @@ Future<Folder?> addFolder(Ref ref) {
 @riverpod
 Future<int> deleteFolder(Ref ref, int id) {
   return DeleteFolder(ref.watch(folderRepositoryProvider))(id);
+}
+
+@riverpod
+Future<List<String>> folderCovers(Ref ref, int id) {
+  return GetFolderCovers(ref.watch(folderRepositoryProvider))(id);
 }
 
 @riverpod

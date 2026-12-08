@@ -7,6 +7,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/routes.dart';
 import '../../domain/entities/folder/folder.dart';
+import '../providers/folder/folder_providers.dart';
+import 'library_list_tile.dart';
 
 class FolderListTile extends ConsumerWidget {
   final Folder folder;
@@ -15,98 +17,90 @@ class FolderListTile extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return ListTile(
+    final covers = ref.watch(folderCoversProvider(folder.id!));
+    return LibraryListTile(
       onTap: () {
         context.pushNamed(
           RouteNames.folder,
           pathParameters: {'folderId': '${folder.id}'},
         );
       },
-      leading: FutureBuilder(
-        future: folder.covers,
-        builder: (context, snapshot) {
-          if (snapshot.hasData) {
-            return Stack(
-              children: [
-                Positioned.fill(
-                  child: Transform.rotate(
-                    angle: (pi / 180) * -4,
-                    child: Card(
-                      clipBehavior: .antiAlias,
-                      color: ColorScheme.of(context).surfaceContainer,
-                      margin: const .symmetric(vertical: 4),
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: .all(.circular(2)),
-                      ),
-                      child: snapshot.data!.elementAtOrNull(2) != null
-                          ? Image.file(File(snapshot.data![2]))
-                          : const SizedBox(),
+      leading: covers.when(
+        data: (data) {
+          return Stack(
+            children: [
+              Positioned.fill(
+                child: Transform.rotate(
+                  angle: (pi / 180) * -4,
+                  child: Card(
+                    clipBehavior: .antiAlias,
+                    color: ColorScheme.of(context).surfaceContainer,
+                    margin: const .symmetric(vertical: 4),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: .all(.circular(2)),
                     ),
+                    child: data.elementAtOrNull(2) != null
+                        ? Image.file(File(data[2]))
+                        : const SizedBox(),
                   ),
                 ),
-                Positioned.fill(
-                  child: Transform.rotate(
-                    angle: (pi / 180) * 4,
-                    child: Card(
-                      clipBehavior: .antiAlias,
-                      color: ColorScheme.of(context).surfaceContainerHigh,
-                      margin: const .symmetric(vertical: 4),
-                      shape: const RoundedRectangleBorder(
-                        borderRadius: .all(.circular(2)),
-                      ),
-                      child: snapshot.data!.elementAtOrNull(1) != null
-                          ? Image.file(File(snapshot.data![1]))
-                          : const SizedBox(),
+              ),
+              Positioned.fill(
+                child: Transform.rotate(
+                  angle: (pi / 180) * 4,
+                  child: Card(
+                    clipBehavior: .antiAlias,
+                    color: ColorScheme.of(context).surfaceContainerHigh,
+                    margin: const .symmetric(vertical: 4),
+                    shape: const RoundedRectangleBorder(
+                      borderRadius: .all(.circular(2)),
                     ),
+                    child: data.elementAtOrNull(1) != null
+                        ? Image.file(File(data[1]))
+                        : const SizedBox(),
                   ),
                 ),
-                Card(
-                  clipBehavior: .antiAlias,
-                  margin: const .symmetric(vertical: 4),
-                  shape: const RoundedRectangleBorder(
-                    borderRadius: .all(.circular(2)),
-                  ),
-                  child: snapshot.data!.elementAtOrNull(0) != null
-                      ? Image.file(File(snapshot.data![0]))
-                      : LayoutBuilder(
-                          builder: (context, constraints) {
-                            return SizedBox.square(
-                              dimension: constraints.maxHeight,
-                            );
-                          },
-                        ),
+              ),
+              Card(
+                clipBehavior: .antiAlias,
+                margin: const .symmetric(vertical: 4),
+                shape: const RoundedRectangleBorder(
+                  borderRadius: .all(.circular(2)),
                 ),
-              ],
-            );
-          } else if (snapshot.hasError) {
-            return Text('${snapshot.error}');
-          } else {
-            return const CircularProgressIndicator();
-          }
+                child: data.elementAtOrNull(0) != null
+                    ? Image.file(File(data[0]))
+                    : LayoutBuilder(
+                        builder: (context, constraints) {
+                          return SizedBox.square(
+                            dimension: constraints.maxHeight,
+                          );
+                        },
+                      ),
+              ),
+            ],
+          );
+        },
+        error: (error, _) {
+          return Text('$error');
+        },
+        loading: () {
+          return const CircularProgressIndicator();
         },
       ),
-      subtitle: FutureBuilder(
-        future: folder.itemCount,
-        builder: (_, snapshot) {
-          if (snapshot.hasData) {
-            return Text(
-              snapshot.data == 1
-                  ? '${snapshot.data} item'
-                  : '${snapshot.data} items',
-            );
-          } else if (snapshot.hasError) {
-            return Text('${snapshot.error}');
-          } else {
-            return const Text('Loading...');
-          }
-        },
+      menuChildren: [
+        const MenuItemButton(child: Text('Select')),
+        MenuItemButton(
+          onPressed: () => ref.read(deleteFolderProvider(folder.id!)),
+          child: const Text('Delete'),
+        ),
+      ],
+      subtitle: Text(
+        folder.itemCount == 1
+            ? '${folder.itemCount} item'
+            : '${folder.itemCount} items',
       ),
       title: Text(folder.name),
-      trailing: Text(
-        'Folder',
-        style: TextTheme.of(context).bodyMedium!
-            .apply(color: ColorScheme.of(context).outline),
-      ),
+      trailing: const Icon(Icons.keyboard_arrow_right_rounded),
     );
   }
 }

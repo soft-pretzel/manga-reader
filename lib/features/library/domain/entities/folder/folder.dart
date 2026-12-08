@@ -9,7 +9,7 @@ class Folder extends LibraryItem with _$Folder {
   final int? id;
   final Future<List<String>>? covers;
   final DateTime dateAdded;
-  final Future<int>? itemCount;
+  final int? itemCount;
   final DateTime? lastModified;
   final String name;
   final int? parentId;
