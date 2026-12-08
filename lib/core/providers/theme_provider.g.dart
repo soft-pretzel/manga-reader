@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'providers.dart';
+part of 'theme_provider.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -8,47 +8,6 @@ part of 'providers.dart';
 
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
-
-@ProviderFor(database)
-final databaseProvider = DatabaseProvider._();
-
-final class DatabaseProvider
-    extends $FunctionalProvider<Database, Database, Database>
-    with $Provider<Database> {
-  DatabaseProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'databaseProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$databaseHash();
-
-  @$internal
-  @override
-  $ProviderElement<Database> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  Database create(Ref ref) {
-    return database(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(Database value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<Database>(value),
-    );
-  }
-}
-
-String _$databaseHash() => r'b15ba47445694b6249fe199bee11ee736b3a6616';
 
 @ProviderFor(Theme)
 final themeProvider = ThemeProvider._();
@@ -81,7 +40,7 @@ final class ThemeProvider extends $NotifierProvider<Theme, AppTheme> {
   }
 }
 
-String _$themeHash() => r'0ef66d2f2c4b31a68057192c78801a2aaff4afa2';
+String _$themeHash() => r'0c7c3afe00f1941625b46f4fb2083fdf72ade372';
 
 abstract class _$Theme extends $Notifier<AppTheme> {
   AppTheme build();

@@ -1,6 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
-import '../../../../../core/providers/providers.dart';
+import '../../../../../core/providers/database_provider.dart';
 import '../../../data/repositories/book_repository_impl.dart';
 import '../../../data/sources/book/book_data_source.dart';
 import '../../../domain/entities/book/book.dart';
