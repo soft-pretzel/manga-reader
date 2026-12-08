@@ -10,6 +10,6 @@ class Servers extends Table {
   TextColumn get name => text()();
   TextColumn get password => text().nullable()();
   IntColumn get type => integer()();
-  TextColumn get url => text()();
+  TextColumn get url => text().unique()();
   TextColumn get username => text().nullable()();
 }

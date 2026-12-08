@@ -9,10 +9,58 @@ part of 'library_item_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(watchAllLibraryItems)
-final watchAllLibraryItemsProvider = WatchAllLibraryItemsProvider._();
+@ProviderFor(libraryItemRepository)
+final libraryItemRepositoryProvider = LibraryItemRepositoryProvider._();
 
-final class WatchAllLibraryItemsProvider
+final class LibraryItemRepositoryProvider
+    extends
+        $FunctionalProvider<
+          LibraryItemRepository,
+          LibraryItemRepository,
+          LibraryItemRepository
+        >
+    with $Provider<LibraryItemRepository> {
+  LibraryItemRepositoryProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'libraryItemRepositoryProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$libraryItemRepositoryHash();
+
+  @$internal
+  @override
+  $ProviderElement<LibraryItemRepository> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LibraryItemRepository create(Ref ref) {
+    return libraryItemRepository(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LibraryItemRepository value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LibraryItemRepository>(value),
+    );
+  }
+}
+
+String _$libraryItemRepositoryHash() =>
+    r'16f891eec0bf3f6e4d9aab81f6d5788c152a8ff8';
+
+@ProviderFor(watchLibraryItems)
+final watchLibraryItemsProvider = WatchLibraryItemsFamily._();
+
+final class WatchLibraryItemsProvider
     extends
         $FunctionalProvider<
           AsyncValue<List<LibraryItem>>,
@@ -22,19 +70,26 @@ final class WatchAllLibraryItemsProvider
     with
         $FutureModifier<List<LibraryItem>>,
         $StreamProvider<List<LibraryItem>> {
-  WatchAllLibraryItemsProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'watchAllLibraryItemsProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
+  WatchLibraryItemsProvider._({
+    required WatchLibraryItemsFamily super.from,
+    required int? super.argument,
+  }) : super(
+         retry: null,
+         name: r'watchLibraryItemsProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
 
   @override
-  String debugGetCreateSourceHash() => _$watchAllLibraryItemsHash();
+  String debugGetCreateSourceHash() => _$watchLibraryItemsHash();
+
+  @override
+  String toString() {
+    return r'watchLibraryItemsProvider'
+        ''
+        '($argument)';
+  }
 
   @$internal
   @override
@@ -44,9 +99,37 @@ final class WatchAllLibraryItemsProvider
 
   @override
   Stream<List<LibraryItem>> create(Ref ref) {
-    return watchAllLibraryItems(ref);
+    final argument = this.argument as int?;
+    return watchLibraryItems(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is WatchLibraryItemsProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
   }
 }
 
-String _$watchAllLibraryItemsHash() =>
-    r'6e75eaa41289189bba0e0a108d767b3bb4cf67ab';
+String _$watchLibraryItemsHash() => r'd4a504518e79cb3ac5204b1658b085ff18b2ccda';
+
+final class WatchLibraryItemsFamily extends $Family
+    with $FunctionalFamilyOverride<Stream<List<LibraryItem>>, int?> {
+  WatchLibraryItemsFamily._()
+    : super(
+        retry: null,
+        name: r'watchLibraryItemsProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  WatchLibraryItemsProvider call(int? folderId) =>
+      WatchLibraryItemsProvider._(argument: folderId, from: this);
+
+  @override
+  String toString() => r'watchLibraryItemsProvider';
+}

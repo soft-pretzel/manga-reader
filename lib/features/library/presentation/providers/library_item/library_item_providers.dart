@@ -1,16 +1,32 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../../data/repositories/library_item_repository_impl.dart';
 import '../../../domain/entities/library_item/library_item.dart';
-import '../../../domain/usecases/library_item/watch_all_library_items.dart';
+import '../../../domain/repositories/library_item_repository.dart';
+import '../../../domain/usecases/library_item/watch_library_items_by_parent_id.dart.dart';
+import '../../../domain/usecases/library_item/watch_root_library_items.dart';
+import '../book/book_providers.dart';
 import '../folder/folder_providers.dart';
 import '../server/server_providers.dart';
 
 part 'library_item_providers.g.dart';
 
 @riverpod
-Stream<List<LibraryItem>> watchAllLibraryItems(Ref ref) {
-  return WatchAllLibraryItems(
-    folderRepository: ref.watch(folderRepositoryProvider),
-    serverRepository: ref.watch(serverRepositoryProvider),
-  )();
+LibraryItemRepository libraryItemRepository(Ref ref) {
+  return LibraryItemRepositoryImpl(
+    bookDataSource: ref.watch(bookDataSourceProvider),
+    folderDataSource: ref.watch(folderDataSourceProvider),
+    serverDataSource: ref.watch(serverDataSourceProvider),
+  );
+}
+
+@riverpod
+Stream<List<LibraryItem>> watchLibraryItems(Ref ref, int? folderId) {
+  if (folderId != null) {
+    return WatchLibraryItemsByParentId(
+      ref.watch(libraryItemRepositoryProvider),
+    )(folderId);
+  } else {
+    return WatchRootLibraryItems(ref.watch(libraryItemRepositoryProvider))();
+  }
 }

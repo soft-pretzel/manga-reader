@@ -199,46 +199,51 @@ final class DeleteServerFamily extends $Family
   String toString() => r'deleteServerProvider';
 }
 
-@ProviderFor(serverDao)
-final serverDaoProvider = ServerDaoProvider._();
+@ProviderFor(serverDataSource)
+final serverDataSourceProvider = ServerDataSourceProvider._();
 
-final class ServerDaoProvider
-    extends $FunctionalProvider<ServerDao, ServerDao, ServerDao>
-    with $Provider<ServerDao> {
-  ServerDaoProvider._()
+final class ServerDataSourceProvider
+    extends
+        $FunctionalProvider<
+          ServerDataSource,
+          ServerDataSource,
+          ServerDataSource
+        >
+    with $Provider<ServerDataSource> {
+  ServerDataSourceProvider._()
     : super(
         from: null,
         argument: null,
         retry: null,
-        name: r'serverDaoProvider',
+        name: r'serverDataSourceProvider',
         isAutoDispose: true,
         dependencies: null,
         $allTransitiveDependencies: null,
       );
 
   @override
-  String debugGetCreateSourceHash() => _$serverDaoHash();
+  String debugGetCreateSourceHash() => _$serverDataSourceHash();
 
   @$internal
   @override
-  $ProviderElement<ServerDao> $createElement($ProviderPointer pointer) =>
+  $ProviderElement<ServerDataSource> $createElement($ProviderPointer pointer) =>
       $ProviderElement(pointer);
 
   @override
-  ServerDao create(Ref ref) {
-    return serverDao(ref);
+  ServerDataSource create(Ref ref) {
+    return serverDataSource(ref);
   }
 
   /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(ServerDao value) {
+  Override overrideWithValue(ServerDataSource value) {
     return $ProviderOverride(
       origin: this,
-      providerOverride: $SyncValueProvider<ServerDao>(value),
+      providerOverride: $SyncValueProvider<ServerDataSource>(value),
     );
   }
 }
 
-String _$serverDaoHash() => r'02476aaa481e891dfdd1899f73e325066378ae34';
+String _$serverDataSourceHash() => r'320501b2955ab0f34c5642e73a93b9d2eeeb7033';
 
 @ProviderFor(serverRepository)
 final serverRepositoryProvider = ServerRepositoryProvider._();
@@ -284,4 +289,4 @@ final class ServerRepositoryProvider
   }
 }
 
-String _$serverRepositoryHash() => r'87a72dc8505bedda9e0de581fcc3aed160a56e04';
+String _$serverRepositoryHash() => r'dbe25f47605b70a3f7d7a2bc1c9476aed1b741b5';

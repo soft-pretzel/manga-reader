@@ -1,6 +1,8 @@
+import 'package:dynamic_color/dynamic_color.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'core/providers/providers.dart';
 import 'core/routing/router.dart';
 
 void main() {
@@ -12,6 +14,26 @@ class MainApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    return MaterialApp.router(routerConfig: router);
+    final theme = ref.watch(themeProvider);
+    return DynamicColorBuilder(
+      builder: (lightDynamic, darkDynamic) {
+        final lightTheme = ThemeData(
+          colorScheme: lightDynamic != null && theme.dynamicMode
+              ? lightDynamic.harmonized()
+              : ColorScheme.fromSeed(seedColor: theme.color),
+        );
+        final darkTheme = ThemeData(
+          colorScheme: darkDynamic != null && theme.dynamicMode
+              ? darkDynamic.harmonized()
+              : ColorScheme.fromSeed(brightness: .dark, seedColor: theme.color),
+        );
+        return MaterialApp.router(
+          theme: lightTheme,
+          darkTheme: darkTheme,
+          themeMode: theme.mode,
+          routerConfig: router,
+        );
+      },
+    );
   }
 }

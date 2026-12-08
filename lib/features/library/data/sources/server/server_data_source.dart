@@ -1,14 +1,16 @@
 import 'package:drift/drift.dart';
 
 import '../../../../../core/database/database.dart';
+import '../../../domain/entities/server/server.dart';
 import '../../models/server/server_model.dart';
 import '../../models/server/servers_table.dart';
 
-part 'server_dao.g.dart';
+part 'server_data_source.g.dart';
 
 @DriftAccessor(tables: [Servers])
-class ServerDao extends DatabaseAccessor<Database> with _$ServerDaoMixin {
-  ServerDao(super.attachedDatabase);
+class ServerDataSource extends DatabaseAccessor<Database>
+    with _$ServerDataSourceMixin {
+  ServerDataSource(super.attachedDatabase);
 
   Future<ServerModel> addServer(ServersCompanion server) async {
     return await into(servers).insertReturning(server);
@@ -20,7 +22,7 @@ class ServerDao extends DatabaseAccessor<Database> with _$ServerDaoMixin {
     )..where((server) => server.id.equals(id))).go();
   }
 
-  Stream<List<ServerModel>> watchAllServers() {
-    return select(servers).watch();
+  Stream<List<Server>> watchAllServers() {
+    return select(servers).map((model) => model.toEntity()).watch();
   }
 }

@@ -3,10 +3,10 @@ import 'package:drift/drift.dart';
 import '../../../../core/database/database.dart';
 import '../../domain/entities/server/server.dart';
 import '../../domain/repositories/server_repository.dart';
-import '../sources/server/server_dao.dart';
+import '../sources/server/server_data_source.dart';
 
 class ServerRepositoryImpl implements ServerRepository {
-  final ServerDao dao;
+  final ServerDataSource dao;
 
   const ServerRepositoryImpl(this.dao);
 
@@ -35,12 +35,5 @@ class ServerRepositoryImpl implements ServerRepository {
   @override
   Future<int> deleteServer(int id) async {
     return await dao.deleteServer(id);
-  }
-
-  @override
-  Stream<List<Server>> watchAllServers() {
-    return dao.watchAllServers().map(
-      (list) => list.map((model) => model.toEntity()).toList(),
-    );
   }
 }

@@ -1,7 +1,7 @@
 import '../entities/book/book.dart';
 
 abstract class BookRepository {
-  Future<Book?> addBook();
+  Future<Book?> addBook(int folderId, String path);
   Future<int> deleteBook(int id);
-  Stream<List<Book>> watchBooksByParentId(int parentId);
+  Future<String> getBookCover(Book book);
 }

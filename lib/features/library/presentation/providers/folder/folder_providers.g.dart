@@ -111,47 +111,6 @@ final class DeleteFolderFamily extends $Family
   String toString() => r'deleteFolderProvider';
 }
 
-@ProviderFor(folderDao)
-final folderDaoProvider = FolderDaoProvider._();
-
-final class FolderDaoProvider
-    extends $FunctionalProvider<FolderDao, FolderDao, FolderDao>
-    with $Provider<FolderDao> {
-  FolderDaoProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'folderDaoProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$folderDaoHash();
-
-  @$internal
-  @override
-  $ProviderElement<FolderDao> $createElement($ProviderPointer pointer) =>
-      $ProviderElement(pointer);
-
-  @override
-  FolderDao create(Ref ref) {
-    return folderDao(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(FolderDao value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<FolderDao>(value),
-    );
-  }
-}
-
-String _$folderDaoHash() => r'677bef264a54f0a595a87d088643606de49c037d';
-
 @ProviderFor(folderDataSource)
 final folderDataSourceProvider = FolderDataSourceProvider._();
 
@@ -196,7 +155,7 @@ final class FolderDataSourceProvider
   }
 }
 
-String _$folderDataSourceHash() => r'52c8fe2696eba5ce548cdc6c94463f58b9858d36';
+String _$folderDataSourceHash() => r'd3baac77295ba36a9e3ae814775e351d3433f84a';
 
 @ProviderFor(folderRepository)
 final folderRepositoryProvider = FolderRepositoryProvider._();
@@ -242,4 +201,73 @@ final class FolderRepositoryProvider
   }
 }
 
-String _$folderRepositoryHash() => r'000ae7543a008106b51f5628351424b8f1d7efd3';
+String _$folderRepositoryHash() => r'a47c223244924a1c79e3087f65e2ae417667570d';
+
+@ProviderFor(parseFolder)
+final parseFolderProvider = ParseFolderFamily._();
+
+final class ParseFolderProvider
+    extends $FunctionalProvider<AsyncValue<void>, void, FutureOr<void>>
+    with $FutureModifier<void>, $FutureProvider<void> {
+  ParseFolderProvider._({
+    required ParseFolderFamily super.from,
+    required Folder super.argument,
+  }) : super(
+         retry: null,
+         name: r'parseFolderProvider',
+         isAutoDispose: true,
+         dependencies: null,
+         $allTransitiveDependencies: null,
+       );
+
+  @override
+  String debugGetCreateSourceHash() => _$parseFolderHash();
+
+  @override
+  String toString() {
+    return r'parseFolderProvider'
+        ''
+        '($argument)';
+  }
+
+  @$internal
+  @override
+  $FutureProviderElement<void> $createElement($ProviderPointer pointer) =>
+      $FutureProviderElement(pointer);
+
+  @override
+  FutureOr<void> create(Ref ref) {
+    final argument = this.argument as Folder;
+    return parseFolder(ref, argument);
+  }
+
+  @override
+  bool operator ==(Object other) {
+    return other is ParseFolderProvider && other.argument == argument;
+  }
+
+  @override
+  int get hashCode {
+    return argument.hashCode;
+  }
+}
+
+String _$parseFolderHash() => r'0fa764583510c949acae31f0f34fdf06cfb8b552';
+
+final class ParseFolderFamily extends $Family
+    with $FunctionalFamilyOverride<FutureOr<void>, Folder> {
+  ParseFolderFamily._()
+    : super(
+        retry: null,
+        name: r'parseFolderProvider',
+        dependencies: null,
+        $allTransitiveDependencies: null,
+        isAutoDispose: true,
+      );
+
+  ParseFolderProvider call(Folder folder) =>
+      ParseFolderProvider._(argument: folder, from: this);
+
+  @override
+  String toString() => r'parseFolderProvider';
+}

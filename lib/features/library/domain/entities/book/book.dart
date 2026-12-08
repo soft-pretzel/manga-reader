@@ -5,20 +5,30 @@ import '../library_item/library_item.dart';
 part 'book.freezed.dart';
 
 @freezed
-abstract class Book extends LibraryItem with _$Book {
-  const Book._();
+class Book extends LibraryItem with _$Book {
+  final int? id;
+  final String? cover;
+  final DateTime dateAdded;
+  final int folderId;
+  final DateTime? lastModified;
+  final DateTime? lastRead;
+  final String path;
+  final String? series;
+  final ReadingStatus status;
+  final String title;
 
-  const factory Book({
-    int? id,
-    required DateTime dateAdded,
-    DateTime? lastModified,
-    DateTime? lastRead,
-    required int parentId,
-    required String path,
-    String? series,
-    required ReadingStatus status,
-    required String title,
-  }) = _Book;
+  const Book({
+    this.id,
+    this.cover,
+    required this.dateAdded,
+    required this.folderId,
+    this.lastModified,
+    this.lastRead,
+    required this.path,
+    this.series,
+    required this.status,
+    required this.title,
+  });
 }
 
 enum ReadingStatus { unread, inProgress, finished }

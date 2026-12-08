@@ -10,7 +10,4 @@ abstract class ServerRepository {
     String? username,
   });
   Future<int> deleteServer(int id);
-  // Future<Result<ServerEntity>> getServer(int id);
-  // Future<Result<void>> updateServer(ServerEntity server);
-  Stream<List<Server>> watchAllServers();
 }

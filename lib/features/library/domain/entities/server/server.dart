@@ -1,6 +1,11 @@
+import 'package:freezed_annotation/freezed_annotation.dart';
+
 import '../library_item/library_item.dart';
 
-class Server extends LibraryItem {
+part 'server.freezed.dart';
+
+@freezed
+class Server extends LibraryItem with _$Server {
   final int? id;
   final String? apiKey;
   final DateTime dateAdded;

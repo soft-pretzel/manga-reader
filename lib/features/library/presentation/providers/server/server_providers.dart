@@ -2,7 +2,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../../core/providers/providers.dart';
 import '../../../data/repositories/server_repository_impl.dart';
-import '../../../data/sources/server/server_dao.dart';
+import '../../../data/sources/server/server_data_source.dart';
 import '../../../domain/entities/server/server.dart';
 import '../../../domain/repositories/server_repository.dart';
 import '../../../domain/usecases/server/add_server.dart';
@@ -36,11 +36,11 @@ Future<int> deleteServer(Ref ref, int id) {
 }
 
 @riverpod
-ServerDao serverDao(Ref ref) {
-  return ServerDao(ref.watch(databaseProvider));
+ServerDataSource serverDataSource(Ref ref) {
+  return ServerDataSource(ref.watch(databaseProvider));
 }
 
 @riverpod
 ServerRepository serverRepository(Ref ref) {
-  return ServerRepositoryImpl(ref.watch(serverDaoProvider));
+  return ServerRepositoryImpl(ref.watch(serverDataSourceProvider));
 }

@@ -6,7 +6,7 @@ class AddBook {
 
   const AddBook(this.repository);
 
-  Future<Book?> call() async {
-    return await repository.addBook();
+  Future<Book?> call(int folderId, String path) async {
+    return await repository.addBook(folderId, path);
   }
 }

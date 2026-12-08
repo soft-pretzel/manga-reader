@@ -60,10 +60,22 @@ final router = GoRouter(
           navigatorKey: _libraryNavigatorKey,
           routes: [
             GoRoute(
+              name: RouteNames.library,
               path: RoutePaths.library,
               builder: (context, state) {
                 return LibraryPage();
               },
+              routes: [
+                GoRoute(
+                  name: RouteNames.folder,
+                  path: RoutePaths.folder,
+                  builder: (context, state) {
+                    return LibraryPage(
+                      folderId: int.parse(state.pathParameters['folderId']!),
+                    );
+                  },
+                ),
+              ],
             ),
           ],
         ),

@@ -8,21 +8,21 @@ part 'folder.freezed.dart';
 class Folder extends LibraryItem with _$Folder {
   final int? id;
   final Future<List<String>>? covers;
+  final DateTime dateAdded;
   final Future<int>? itemCount;
   final DateTime? lastModified;
-  final DateTime dateAdded;
+  final String name;
   final int? parentId;
   final String path;
-  final String name;
 
   const Folder({
     this.id,
     this.covers,
+    required this.dateAdded,
     this.itemCount,
     this.lastModified,
-    required this.dateAdded,
+    required this.name,
     this.parentId,
     required this.path,
-    required this.name,
   });
 }

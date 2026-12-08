@@ -1,7 +1,7 @@
 abstract final class RoutePaths {
   static const appearanceSettings = 'appearance';
   static const book = '/book/:bookId';
-  static const folder = ':folderId';
+  static const folder = 'folder/:folderId';
   static const generalSettings = 'general';
   static const home = '/';
   static const library = '/library';
