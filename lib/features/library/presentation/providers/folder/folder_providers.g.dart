@@ -117,11 +117,11 @@ final folderCoversProvider = FolderCoversFamily._();
 final class FolderCoversProvider
     extends
         $FunctionalProvider<
-          AsyncValue<List<String>>,
-          List<String>,
-          FutureOr<List<String>>
+          AsyncValue<List<String?>>,
+          List<String?>,
+          Stream<List<String?>>
         >
-    with $FutureModifier<List<String>>, $FutureProvider<List<String>> {
+    with $FutureModifier<List<String?>>, $StreamProvider<List<String?>> {
   FolderCoversProvider._({
     required FolderCoversFamily super.from,
     required int super.argument,
@@ -145,12 +145,12 @@ final class FolderCoversProvider
 
   @$internal
   @override
-  $FutureProviderElement<List<String>> $createElement(
+  $StreamProviderElement<List<String?>> $createElement(
     $ProviderPointer pointer,
-  ) => $FutureProviderElement(pointer);
+  ) => $StreamProviderElement(pointer);
 
   @override
-  FutureOr<List<String>> create(Ref ref) {
+  Stream<List<String?>> create(Ref ref) {
     final argument = this.argument as int;
     return folderCovers(ref, argument);
   }
@@ -166,10 +166,10 @@ final class FolderCoversProvider
   }
 }
 
-String _$folderCoversHash() => r'95cce108ece6ce81bf7d9f17185142c4a3d88217';
+String _$folderCoversHash() => r'a78f3b864eae125c1fd010036eb3f78356377743';
 
 final class FolderCoversFamily extends $Family
-    with $FunctionalFamilyOverride<FutureOr<List<String>>, int> {
+    with $FunctionalFamilyOverride<Stream<List<String?>>, int> {
   FolderCoversFamily._()
     : super(
         retry: null,
@@ -230,7 +230,7 @@ final class FolderDataSourceProvider
   }
 }
 
-String _$folderDataSourceHash() => r'd3baac77295ba36a9e3ae814775e351d3433f84a';
+String _$folderDataSourceHash() => r'a2862834a500ed96d591163cf1e56c0d634c14f7';
 
 @ProviderFor(folderRepository)
 final folderRepositoryProvider = FolderRepositoryProvider._();
@@ -276,7 +276,55 @@ final class FolderRepositoryProvider
   }
 }
 
-String _$folderRepositoryHash() => r'a47c223244924a1c79e3087f65e2ae417667570d';
+String _$folderRepositoryHash() => r'a94c27711097696dcf98e827ac03a69f1331b0a6';
+
+@ProviderFor(localStorageService)
+final localStorageServiceProvider = LocalStorageServiceProvider._();
+
+final class LocalStorageServiceProvider
+    extends
+        $FunctionalProvider<
+          LocalStorageService,
+          LocalStorageService,
+          LocalStorageService
+        >
+    with $Provider<LocalStorageService> {
+  LocalStorageServiceProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'localStorageServiceProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$localStorageServiceHash();
+
+  @$internal
+  @override
+  $ProviderElement<LocalStorageService> $createElement(
+    $ProviderPointer pointer,
+  ) => $ProviderElement(pointer);
+
+  @override
+  LocalStorageService create(Ref ref) {
+    return localStorageService(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(LocalStorageService value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<LocalStorageService>(value),
+    );
+  }
+}
+
+String _$localStorageServiceHash() =>
+    r'b1c6d8947e9c8aba31931525dc6ba1ffb2a4c111';
 
 @ProviderFor(parseFolder)
 final parseFolderProvider = ParseFolderFamily._();

@@ -7,7 +7,7 @@ part 'folder.freezed.dart';
 @freezed
 class Folder extends LibraryItem with _$Folder {
   final int? id;
-  final Future<List<String>>? covers;
+  final List<String>? covers;
   final DateTime dateAdded;
   final int? itemCount;
   final DateTime? lastModified;

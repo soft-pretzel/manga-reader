@@ -40,9 +40,9 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
   late final GeneratedColumn<int> itemCount = GeneratedColumn<int>(
     'item_count',
     aliasedName,
-    true,
+    false,
     type: DriftSqlType.int,
-    requiredDuringInsert: false,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _lastModifiedMeta = const VerificationMeta(
     'lastModified',
@@ -51,9 +51,9 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
   late final GeneratedColumn<DateTime> lastModified = GeneratedColumn<DateTime>(
     'last_modified',
     aliasedName,
-    true,
+    false,
     type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _nameMeta = const VerificationMeta('name');
   @override
@@ -124,6 +124,8 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
         _itemCountMeta,
         itemCount.isAcceptableOrUnknown(data['item_count']!, _itemCountMeta),
       );
+    } else if (isInserting) {
+      context.missing(_itemCountMeta);
     }
     if (data.containsKey('last_modified')) {
       context.handle(
@@ -133,6 +135,8 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
           _lastModifiedMeta,
         ),
       );
+    } else if (isInserting) {
+      context.missing(_lastModifiedMeta);
     }
     if (data.containsKey('name')) {
       context.handle(
@@ -176,11 +180,11 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
       itemCount: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}item_count'],
-      ),
+      )!,
       lastModified: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_modified'],
-      ),
+      )!,
       name: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}name'],
@@ -205,8 +209,8 @@ class $FoldersTable extends Folders with TableInfo<$FoldersTable, FolderModel> {
 class FoldersCompanion extends UpdateCompanion<FolderModel> {
   final Value<int> id;
   final Value<DateTime> dateAdded;
-  final Value<int?> itemCount;
-  final Value<DateTime?> lastModified;
+  final Value<int> itemCount;
+  final Value<DateTime> lastModified;
   final Value<String> name;
   final Value<int?> parentId;
   final Value<String> path;
@@ -222,12 +226,14 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
   FoldersCompanion.insert({
     this.id = const Value.absent(),
     this.dateAdded = const Value.absent(),
-    this.itemCount = const Value.absent(),
-    this.lastModified = const Value.absent(),
+    required int itemCount,
+    required DateTime lastModified,
     required String name,
     this.parentId = const Value.absent(),
     required String path,
-  }) : name = Value(name),
+  }) : itemCount = Value(itemCount),
+       lastModified = Value(lastModified),
+       name = Value(name),
        path = Value(path);
   static Insertable<FolderModel> custom({
     Expression<int>? id,
@@ -252,8 +258,8 @@ class FoldersCompanion extends UpdateCompanion<FolderModel> {
   FoldersCompanion copyWith({
     Value<int>? id,
     Value<DateTime>? dateAdded,
-    Value<int?>? itemCount,
-    Value<DateTime?>? lastModified,
+    Value<int>? itemCount,
+    Value<DateTime>? lastModified,
     Value<String>? name,
     Value<int?>? parentId,
     Value<String>? path,
@@ -1083,8 +1089,8 @@ abstract class _$Database extends GeneratedDatabase {
 typedef $$FoldersTableCreateCompanionBuilder = FoldersCompanion Function({
   Value<int> id,
   Value<DateTime> dateAdded,
-  Value<int?> itemCount,
-  Value<DateTime?> lastModified,
+  required int itemCount,
+  required DateTime lastModified,
   required String name,
   Value<int?> parentId,
   required String path,
@@ -1092,8 +1098,8 @@ typedef $$FoldersTableCreateCompanionBuilder = FoldersCompanion Function({
 typedef $$FoldersTableUpdateCompanionBuilder = FoldersCompanion Function({
   Value<int> id,
   Value<DateTime> dateAdded,
-  Value<int?> itemCount,
-  Value<DateTime?> lastModified,
+  Value<int> itemCount,
+  Value<DateTime> lastModified,
   Value<String> name,
   Value<int?> parentId,
   Value<String> path,
@@ -1398,8 +1404,8 @@ class $$FoldersTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
-                Value<int?> itemCount = const Value.absent(),
-                Value<DateTime?> lastModified = const Value.absent(),
+                Value<int> itemCount = const Value.absent(),
+                Value<DateTime> lastModified = const Value.absent(),
                 Value<String> name = const Value.absent(),
                 Value<int?> parentId = const Value.absent(),
                 Value<String> path = const Value.absent(),
@@ -1416,8 +1422,8 @@ class $$FoldersTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
-                Value<int?> itemCount = const Value.absent(),
-                Value<DateTime?> lastModified = const Value.absent(),
+                required int itemCount,
+                required DateTime lastModified,
                 required String name,
                 Value<int?> parentId = const Value.absent(),
                 required String path,

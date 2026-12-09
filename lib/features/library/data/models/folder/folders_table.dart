@@ -6,8 +6,8 @@ import 'folder_model.dart';
 class Folders extends Table {
   IntColumn get id => integer().autoIncrement()();
   DateTimeColumn get dateAdded => dateTime().withDefault(currentDateAndTime)();
-  IntColumn get itemCount => integer().nullable()();
-  DateTimeColumn get lastModified => dateTime().nullable()();
+  IntColumn get itemCount => integer()();
+  DateTimeColumn get lastModified => dateTime()();
   TextColumn get name => text()();
   IntColumn get parentId =>
       integer().nullable().references(Folders, #id, onDelete: .cascade)();

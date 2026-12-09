@@ -5,7 +5,7 @@ class GetFolderCovers {
 
   const GetFolderCovers(this.repository);
 
-  Future<List<String>> call(int id) async {
-    return await repository.getFolderCovers(id);
+  Stream<List<String?>> call(int id) {
+    return repository.watchFolderCovers(id);
   }
 }

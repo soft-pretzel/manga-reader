@@ -40,7 +40,9 @@ class FolderListTile extends ConsumerWidget {
                       borderRadius: .all(.circular(2)),
                     ),
                     child: data.elementAtOrNull(2) != null
-                        ? Image.file(File(data[2]))
+                        ? data[2] != null
+                              ? Image.file(File(data[2]!))
+                              : const CircularProgressIndicator()
                         : const SizedBox(),
                   ),
                 ),
@@ -56,7 +58,9 @@ class FolderListTile extends ConsumerWidget {
                       borderRadius: .all(.circular(2)),
                     ),
                     child: data.elementAtOrNull(1) != null
-                        ? Image.file(File(data[1]))
+                        ? data[1] != null
+                              ? Image.file(File(data[1]!))
+                              : const CircularProgressIndicator()
                         : const SizedBox(),
                   ),
                 ),
@@ -68,7 +72,9 @@ class FolderListTile extends ConsumerWidget {
                   borderRadius: .all(.circular(2)),
                 ),
                 child: data.elementAtOrNull(0) != null
-                    ? Image.file(File(data[0]))
+                    ? data[0] != null
+                          ? Image.file(File(data[0]!))
+                          : const CircularProgressIndicator()
                     : LayoutBuilder(
                         builder: (context, constraints) {
                           return SizedBox.square(

@@ -5,6 +5,17 @@ import '../server/server.dart';
 abstract class LibraryItem {
   const LibraryItem();
 
+  String? getCover() {
+    switch (runtimeType) {
+      case Book:
+        return (this as Book).cover;
+      case Folder:
+        return (this as Folder).covers?.first;
+      default:
+        throw Exception('Invalid LibraryItem type');
+    }
+  }
+
   DateTime getDateAdded() {
     switch (runtimeType) {
       case Book:

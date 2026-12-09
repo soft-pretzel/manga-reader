@@ -1,13 +1,14 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../../core/providers/database_provider.dart';
+import '../../../../../core/services/local_storage_service.dart';
 import '../../../data/repositories/folder_repository_impl.dart';
-import '../../../data/sources/folder/folder_data_source.dart';
+import '../../../data/sources/folder_data_source.dart';
 import '../../../domain/entities/folder/folder.dart';
 import '../../../domain/repositories/folder_repository.dart';
 import '../../../domain/usecases/folder/add_folder.dart';
 import '../../../domain/usecases/folder/delete_folder.dart';
-import '../../../domain/usecases/folder/get_folder_covers.dart';
+import '../../../domain/usecases/folder/watch_folder_covers.dart';
 import '../../../domain/usecases/folder/parse_folder.dart';
 import '../book/book_providers.dart';
 
@@ -24,16 +25,13 @@ Future<int> deleteFolder(Ref ref, int id) {
 }
 
 @riverpod
-Future<List<String>> folderCovers(Ref ref, int id) {
+Stream<List<String?>> folderCovers(Ref ref, int id) {
   return GetFolderCovers(ref.watch(folderRepositoryProvider))(id);
 }
 
 @riverpod
 FolderDataSource folderDataSource(Ref ref) {
-  return FolderDataSource(
-    ref.watch(databaseProvider),
-    bookDataSource: ref.watch(bookDataSourceProvider),
-  );
+  return FolderDataSource(ref.watch(databaseProvider));
 }
 
 @riverpod
@@ -41,7 +39,13 @@ FolderRepository folderRepository(Ref ref) {
   return FolderRepositoryImpl(
     bookDataSource: ref.watch(bookDataSourceProvider),
     folderDataSource: ref.watch(folderDataSourceProvider),
+    localStorageService: ref.watch(localStorageServiceProvider),
   );
+}
+
+@riverpod
+LocalStorageService localStorageService(Ref ref) {
+  return LocalStorageService();
 }
 
 @riverpod

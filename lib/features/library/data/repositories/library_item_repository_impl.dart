@@ -3,7 +3,7 @@ import 'dart:async';
 import '../../domain/entities/library_item/library_item.dart';
 import '../../domain/repositories/library_item_repository.dart';
 import '../sources/book/book_data_source.dart';
-import '../sources/folder/folder_data_source.dart';
+import '../sources/folder_data_source.dart';
 import '../sources/server/server_data_source.dart';
 
 class LibraryItemRepositoryImpl implements LibraryItemRepository {
@@ -24,7 +24,7 @@ class LibraryItemRepositoryImpl implements LibraryItemRepository {
     final folders = folderDataSource.watchFoldersByParentId(parentId);
     books.listen((books) {
       folders.listen((folders) {
-        final items = [...books, ...folders];
+        final items = [...books, ...folders.map((folder) => folder.toEntity())];
         items.sort((a, b) => a.getName().compareTo(b.getName()));
         controller.sink.add(items);
       });
@@ -39,7 +39,10 @@ class LibraryItemRepositoryImpl implements LibraryItemRepository {
     final servers = serverDataSource.watchAllServers();
     folders.listen((folders) {
       servers.listen((servers) {
-        final items = [...folders, ...servers];
+        final items = [
+          ...folders.map((folder) => folder.toEntity()),
+          ...servers,
+        ];
         items.sort((a, b) => a.getName().compareTo(b.getName()));
         controller.sink.add(items);
       });
