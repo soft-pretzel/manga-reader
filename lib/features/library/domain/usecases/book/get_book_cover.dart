@@ -6,7 +6,7 @@ class GetBookCover {
 
   const GetBookCover(this.repository);
 
-  Future<String> call(Book book) async {
-    return await repository.getBookCover(book);
-  }
+  // Future<String> call(Book book) async {
+  //   return await repository.getBookCover(book);
+  // }
 }

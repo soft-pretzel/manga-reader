@@ -3,7 +3,7 @@ import 'package:drift/drift.dart';
 import '../../../../core/database/database.dart';
 import '../../domain/entities/server/server.dart';
 import '../../domain/repositories/server_repository.dart';
-import '../sources/server/server_data_source.dart';
+import '../datasources/server/server_data_source.dart';
 
 class ServerRepositoryImpl implements ServerRepository {
   final ServerDataSource dao;

@@ -4,8 +4,8 @@ import '../../../../core/services/local_storage_service.dart';
 import '../../domain/entities/book/book.dart';
 import '../../domain/entities/folder/folder.dart';
 import '../../domain/repositories/folder_repository.dart';
-import '../sources/book/book_data_source.dart';
-import '../sources/folder_data_source.dart';
+import '../datasources/book/book_data_source.dart';
+import '../datasources/folder/folder_data_source.dart';
 
 class FolderRepositoryImpl implements FolderRepository {
   final BookDataSource bookDataSource;
@@ -19,14 +19,13 @@ class FolderRepositoryImpl implements FolderRepository {
   });
 
   @override
-  Future<Folder?> addFolder({int? parentId, String? path}) async {
-    path ??= await localStorageService.pickDirectory();
+  Future<Folder?> addFolder() async {
+    final path = await localStorageService.pickDirectory();
     return path != null
         ? (await folderDataSource.addFolder(
             itemCount: await localStorageService.getDirectoryItemCount(path),
             lastModified: await localStorageService.getLastModified(path),
             name: await localStorageService.getName(path),
-            parentId: parentId,
             path: path,
           ))?.toEntity()
         : null;
@@ -51,9 +50,7 @@ class FolderRepositoryImpl implements FolderRepository {
               covers.add(items[i].getCover());
             } else {
               watchFolderCovers((items[i] as Folder).id!).listen((subFolders) {
-                if (subFolders.isNotEmpty) {
-                  covers.add(subFolders.first);
-                }
+                covers.add(subFolders.first);
               }, cancelOnError: true);
             }
           }
@@ -66,12 +63,30 @@ class FolderRepositoryImpl implements FolderRepository {
 
   @override
   Future<void> parseFolder(Folder folder) async {
-    final files = await localStorageService.getDirectoryItems(folder.path);
-    for (final file in files) {
-      if (await localStorageService.isDir(file)) {
-        await parseFolder((await addFolder(parentId: folder.id, path: file))!);
+    final items = await localStorageService.getDirectoryItems(folder.path);
+    for (final item in items) {
+      if (await localStorageService.isDir(item)) {
+        await parseFolder(
+          (await folderDataSource.addFolder(
+            itemCount: await localStorageService.getDirectoryItemCount(item),
+            lastModified: await localStorageService.getLastModified(item),
+            name: await localStorageService.getName(item),
+            parentId: folder.id,
+            path: item,
+          ))!.toEntity(),
+        );
       } else {
-        await bookDataSource.addBook(folder.id!, file);
+        final book = (await bookDataSource.addBook(
+          folderId: folder.id!,
+          lastModified: await localStorageService.getLastModified(item),
+          path: item,
+          series: folder.name,
+          title: await localStorageService.getName(item),
+        ))!.toEntity();
+        bookDataSource.updateBookCover(
+          book.id!,
+          localStorageService.saveBookCover(book),
+        );
       }
     }
   }

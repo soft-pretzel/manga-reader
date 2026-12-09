@@ -10,10 +10,10 @@ class Books extends Table {
   DateTimeColumn get dateAdded => dateTime().withDefault(currentDateAndTime)();
   IntColumn get folderId =>
       integer().references(Folders, #id, onDelete: .cascade)();
-  DateTimeColumn get lastModified => dateTime().nullable()();
+  DateTimeColumn get lastModified => dateTime()();
   DateTimeColumn get lastRead => dateTime().nullable()();
   TextColumn get path => text().unique()();
-  TextColumn get series => text().nullable()();
+  TextColumn get series => text()();
   IntColumn get status => integer().withDefault(const Constant(0))();
   TextColumn get title => text()();
 }

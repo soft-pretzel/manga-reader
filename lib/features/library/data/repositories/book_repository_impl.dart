@@ -1,33 +1,23 @@
-import 'dart:io';
-
+import '../../../../core/services/local_storage_service.dart';
 import '../../domain/entities/book/book.dart';
 import '../../domain/repositories/book_repository.dart';
-import '../sources/book/book_data_source.dart';
+import '../datasources/book/book_data_source.dart';
 
 class BookRepositoryImpl implements BookRepository {
   final BookDataSource bookDataSource;
+  final LocalStorageService localStorageService;
 
-  const BookRepositoryImpl(this.bookDataSource);
+  const BookRepositoryImpl(this.bookDataSource, this.localStorageService);
 
-  @override
-  Future<Book?> addBook(int folderId, String path) async {
-    final model = await bookDataSource.addBook(folderId, path);
-    return model.toEntity();
-  }
-
-  @override
-  Future<int> deleteBook(int id) async {
-    return await bookDataSource.deleteBook(id);
-  }
-
-  @override
-  Future<String> getBookCover(Book book) async {
-    if (book.cover == null) {
-      return await bookDataSource.getBookCover(book);
-    } else if (!File(book.cover!).existsSync()) {
-      return await bookDataSource.getBookCover(book);
-    } else {
-      return book.cover!;
-    }
-  }
+  // @override
+  // Future<String> getBookCover(Book book) async {
+  //   final cover = await localStorageService.saveBookCover(book);
+  //   if (book.cover == null) {
+  //     return await bookDataSource.getBookCover(book);
+  //   } else if (!File(book.cover!).existsSync()) {
+  //     return await bookDataSource.getBookCover(book);
+  //   } else {
+  //     return book.cover!;
+  //   }
+  // }
 }

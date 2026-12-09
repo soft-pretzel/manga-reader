@@ -1,7 +1,14 @@
 import 'dart:io';
+import 'dart:isolate';
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/services.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:saf_stream/saf_stream.dart';
 import 'package:saf_util/saf_util.dart';
+import 'package:unseal/unseal.dart' show BookSession;
+
+import '../../features/library/domain/entities/book/book.dart';
 
 class LocalStorageService {
   Future<int> getDirectoryItemCount(String path) async {
@@ -47,5 +54,25 @@ class LocalStorageService {
             writePermission: true,
           ))?.uri
         : (await FilePicker.pickDirectory())?.toString();
+  }
+
+  Future<String> saveBookCover(Book book) async {
+    final token = RootIsolateToken.instance;
+    return await Isolate.run(() async {
+      BackgroundIsolateBinaryMessenger.ensureInitialized(token!);
+      final cache = Directory(
+        '${(await getApplicationCacheDirectory()).path}${Platform.pathSeparator}covers',
+      );
+      cache.createSync(recursive: true);
+      final session = Platform.isAndroid
+          ? await BookSession.open(await SafStream().readFileBytes(book.path))
+          : await BookSession.openFile(book.path);
+      final cover = session.book.metadata.cover!;
+      session.dispose();
+      final file = File(
+        '${cache.path}${Platform.pathSeparator}${book.id}.${cover.fileExtension}',
+      );
+      return (await file.writeAsBytes(cover.bytes, flush: true)).path;
+    });
   }
 }

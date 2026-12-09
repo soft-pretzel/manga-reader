@@ -377,9 +377,9 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
   late final GeneratedColumn<DateTime> lastModified = GeneratedColumn<DateTime>(
     'last_modified',
     aliasedName,
-    true,
+    false,
     type: DriftSqlType.dateTime,
-    requiredDuringInsert: false,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _lastReadMeta = const VerificationMeta(
     'lastRead',
@@ -407,9 +407,9 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
   late final GeneratedColumn<String> series = GeneratedColumn<String>(
     'series',
     aliasedName,
-    true,
+    false,
     type: DriftSqlType.string,
-    requiredDuringInsert: false,
+    requiredDuringInsert: true,
   );
   static const VerificationMeta _statusMeta = const VerificationMeta('status');
   @override
@@ -486,6 +486,8 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
           _lastModifiedMeta,
         ),
       );
+    } else if (isInserting) {
+      context.missing(_lastModifiedMeta);
     }
     if (data.containsKey('last_read')) {
       context.handle(
@@ -506,6 +508,8 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
         _seriesMeta,
         series.isAcceptableOrUnknown(data['series']!, _seriesMeta),
       );
+    } else if (isInserting) {
+      context.missing(_seriesMeta);
     }
     if (data.containsKey('status')) {
       context.handle(
@@ -549,7 +553,7 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
       lastModified: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_modified'],
-      ),
+      )!,
       lastRead: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_read'],
@@ -561,7 +565,7 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
       series: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}series'],
-      ),
+      )!,
       status: attachedDatabase.typeMapping.read(
         DriftSqlType.int,
         data['${effectivePrefix}status'],
@@ -584,10 +588,10 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
   final Value<String?> cover;
   final Value<DateTime> dateAdded;
   final Value<int> folderId;
-  final Value<DateTime?> lastModified;
+  final Value<DateTime> lastModified;
   final Value<DateTime?> lastRead;
   final Value<String> path;
-  final Value<String?> series;
+  final Value<String> series;
   final Value<int> status;
   final Value<String> title;
   const BooksCompanion({
@@ -607,14 +611,16 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
     this.cover = const Value.absent(),
     this.dateAdded = const Value.absent(),
     required int folderId,
-    this.lastModified = const Value.absent(),
+    required DateTime lastModified,
     this.lastRead = const Value.absent(),
     required String path,
-    this.series = const Value.absent(),
+    required String series,
     this.status = const Value.absent(),
     required String title,
   }) : folderId = Value(folderId),
+       lastModified = Value(lastModified),
        path = Value(path),
+       series = Value(series),
        title = Value(title);
   static Insertable<BookModel> custom({
     Expression<int>? id,
@@ -647,10 +653,10 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
     Value<String?>? cover,
     Value<DateTime>? dateAdded,
     Value<int>? folderId,
-    Value<DateTime?>? lastModified,
+    Value<DateTime>? lastModified,
     Value<DateTime?>? lastRead,
     Value<String>? path,
-    Value<String?>? series,
+    Value<String>? series,
     Value<int>? status,
     Value<String>? title,
   }) {
@@ -1524,10 +1530,10 @@ typedef $$BooksTableCreateCompanionBuilder = BooksCompanion Function({
   Value<String?> cover,
   Value<DateTime> dateAdded,
   required int folderId,
-  Value<DateTime?> lastModified,
+  required DateTime lastModified,
   Value<DateTime?> lastRead,
   required String path,
-  Value<String?> series,
+  required String series,
   Value<int> status,
   required String title,
 });
@@ -1536,10 +1542,10 @@ typedef $$BooksTableUpdateCompanionBuilder = BooksCompanion Function({
   Value<String?> cover,
   Value<DateTime> dateAdded,
   Value<int> folderId,
-  Value<DateTime?> lastModified,
+  Value<DateTime> lastModified,
   Value<DateTime?> lastRead,
   Value<String> path,
-  Value<String?> series,
+  Value<String> series,
   Value<int> status,
   Value<String> title,
 });
@@ -1813,10 +1819,10 @@ class $$BooksTableTableManager
                 Value<String?> cover = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
                 Value<int> folderId = const Value.absent(),
-                Value<DateTime?> lastModified = const Value.absent(),
+                Value<DateTime> lastModified = const Value.absent(),
                 Value<DateTime?> lastRead = const Value.absent(),
                 Value<String> path = const Value.absent(),
-                Value<String?> series = const Value.absent(),
+                Value<String> series = const Value.absent(),
                 Value<int> status = const Value.absent(),
                 Value<String> title = const Value.absent(),
               }) => BooksCompanion(
@@ -1837,10 +1843,10 @@ class $$BooksTableTableManager
                 Value<String?> cover = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
                 required int folderId,
-                Value<DateTime?> lastModified = const Value.absent(),
+                required DateTime lastModified,
                 Value<DateTime?> lastRead = const Value.absent(),
                 required String path,
-                Value<String?> series = const Value.absent(),
+                required String series,
                 Value<int> status = const Value.absent(),
                 required String title,
               }) => BooksCompanion.insert(

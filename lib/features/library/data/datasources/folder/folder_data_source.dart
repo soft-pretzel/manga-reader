@@ -1,7 +1,7 @@
 import 'package:drift/drift.dart';
 
-import '../../../../core/database/database.dart';
-import '../models/folder/folder_model.dart';
+import '../../../../../core/database/database.dart';
+import '../../models/folder/folder_model.dart';
 
 class FolderDataSource {
   final Database database;

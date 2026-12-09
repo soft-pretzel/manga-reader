@@ -6,7 +6,7 @@ class AddFolder {
 
   const AddFolder(this.repository);
 
-  Future<Folder?> call({int? parentId, String? path}) async {
-    return await repository.addFolder(parentId: parentId, path: path);
+  Future<Folder?> call() async {
+    return await repository.addFolder();
   }
 }

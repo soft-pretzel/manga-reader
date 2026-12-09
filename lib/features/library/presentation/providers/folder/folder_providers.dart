@@ -2,8 +2,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../../core/providers/database_provider.dart';
 import '../../../../../core/services/local_storage_service.dart';
+import '../../../data/datasources/folder/folder_data_source.dart';
 import '../../../data/repositories/folder_repository_impl.dart';
-import '../../../data/sources/folder_data_source.dart';
 import '../../../domain/entities/folder/folder.dart';
 import '../../../domain/repositories/folder_repository.dart';
 import '../../../domain/usecases/folder/add_folder.dart';
