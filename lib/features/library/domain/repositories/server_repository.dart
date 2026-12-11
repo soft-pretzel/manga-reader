@@ -1,4 +1,5 @@
-import '../entities/server/server.dart';
+import '../../../../core/enums/server_type.dart';
+import '../entities/server.dart';
 
 abstract class ServerRepository {
   Future<Server> addServer({

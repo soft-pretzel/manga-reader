@@ -1,11 +1,11 @@
 import 'dart:async';
 
 import '../../../../core/services/local_storage_service.dart';
-import '../../domain/entities/book/book.dart';
-import '../../domain/entities/folder/folder.dart';
+import '../../../../shared/domain/entities/book.dart';
+import '../../domain/entities/folder.dart';
 import '../../domain/repositories/folder_repository.dart';
-import '../data_sources/book/book_data_source.dart';
-import '../data_sources/folder/folder_data_source.dart';
+import '../../../../shared/data/data_sources/book_data_source.dart';
+import '../data_sources/folder_data_source.dart';
 
 class FolderRepositoryImpl implements FolderRepository {
   final BookDataSource bookDataSource;
@@ -76,11 +76,13 @@ class FolderRepositoryImpl implements FolderRepository {
         final covers = <String?>[];
         for (int i = 0; i < 3; i++) {
           if (items.elementAtOrNull(i) != null) {
-            if (items[i].runtimeType == Book) {
+            if (items[i] is Book) {
               covers.add(items[i].getCover());
             } else {
               watchFolderCovers((items[i] as Folder).id!).listen((subFolders) {
-                covers.add(subFolders.first);
+                if (subFolders.isNotEmpty) {
+                  covers.add(subFolders.first);
+                }
               }, cancelOnError: true);
             }
           }

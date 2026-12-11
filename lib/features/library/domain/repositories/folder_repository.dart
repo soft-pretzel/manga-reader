@@ -1,4 +1,4 @@
-import '../entities/folder/folder.dart';
+import '../entities/folder.dart';
 
 abstract class FolderRepository {
   Future<Folder?> addFolder();

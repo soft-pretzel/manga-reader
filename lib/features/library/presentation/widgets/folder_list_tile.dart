@@ -6,8 +6,8 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/routing/routes.dart';
-import '../../domain/entities/folder/folder.dart';
-import '../providers/folder/folder_providers.dart';
+import '../../domain/entities/folder.dart';
+import '../providers/folder_providers.dart';
 import 'library_list_tile.dart';
 
 class FolderListTile extends ConsumerWidget {

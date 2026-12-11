@@ -1,6 +1,6 @@
 import '../../../../core/services/local_storage_service.dart';
 import '../../domain/repositories/book_repository.dart';
-import '../data_sources/book/book_data_source.dart';
+import '../../../../shared/data/data_sources/book_data_source.dart';
 
 class BookRepositoryImpl implements BookRepository {
   final BookDataSource bookDataSource;

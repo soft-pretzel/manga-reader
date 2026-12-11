@@ -1,12 +1,12 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/entities/book/book.dart';
-import '../../domain/entities/folder/folder.dart';
-import '../../domain/entities/server/server.dart';
-import '../providers/folder/folder_providers.dart';
-import '../providers/library_item/library_item_providers.dart';
-import '../providers/server/server_providers.dart';
+import '../../../../shared/domain/entities/book.dart';
+import '../../domain/entities/folder.dart';
+import '../../domain/entities/server.dart';
+import '../providers/folder_providers.dart';
+import '../providers/library_item_providers.dart';
+import '../providers/server_providers.dart';
 import '../widgets/book_list_tile.dart';
 import '../widgets/folder_list_tile.dart';
 import '../widgets/server_list_tile.dart';
@@ -82,13 +82,13 @@ class LibraryPage extends ConsumerWidget {
               return ListView.separated(
                 itemBuilder: (context, index) {
                   final item = items[index];
-                  switch (item.runtimeType) {
-                    case Book:
-                      return BookListTile(book: item as Book);
-                    case Folder:
-                      return FolderListTile(folder: item as Folder);
-                    case Server:
-                      return ServerListTile(server: item as Server);
+                  switch (item) {
+                    case Book():
+                      return BookListTile(book: item);
+                    case Folder():
+                      return FolderListTile(folder: item);
+                    case Server():
+                      return ServerListTile(server: item);
                     default:
                       return null;
                   }

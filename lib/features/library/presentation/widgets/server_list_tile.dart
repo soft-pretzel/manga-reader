@@ -1,8 +1,8 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../domain/entities/server/server.dart';
-import '../providers/server/server_providers.dart';
+import '../../domain/entities/server.dart';
+import '../providers/server_providers.dart';
 import 'library_list_tile.dart';
 
 class ServerListTile extends ConsumerWidget {
@@ -20,11 +20,7 @@ class ServerListTile extends ConsumerWidget {
         ),
       ],
       title: Text(server.name),
-      subtitle: Text(switch (server.type) {
-        .kavita => 'Kavita',
-        .opds => 'OPDS',
-        .stump => 'Stump',
-      }),
+      subtitle: Text(server.type.label),
       trailing: const Icon(Icons.keyboard_arrow_right_rounded),
     );
   }

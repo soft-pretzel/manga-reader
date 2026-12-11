@@ -1,6 +1,5 @@
-import '../entities/library_item/library_item.dart';
+import '../../../../shared/domain/entities/library_item.dart';
 
 abstract class LibraryItemRepository {
-  Stream<List<LibraryItem>> watchLibraryItemsByParentId(int parentId);
-  Stream<List<LibraryItem>> watchRootLibraryItems();
+  Stream<List<LibraryItem>> watchLibraryItems(int? parentId);
 }

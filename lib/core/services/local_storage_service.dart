@@ -8,7 +8,7 @@ import 'package:saf_stream/saf_stream.dart';
 import 'package:saf_util/saf_util.dart';
 import 'package:unseal/unseal.dart' show BookSession;
 
-import '../../features/library/domain/entities/book/book.dart';
+import '../../shared/domain/entities/book.dart';
 
 class LocalStorageService {
   Future<int> getDirectoryItemCount(String path) async {

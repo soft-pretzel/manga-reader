@@ -1,10 +1,10 @@
 import 'dart:async';
 
-import '../../domain/entities/library_item/library_item.dart';
+import '../../../../shared/domain/entities/library_item.dart';
 import '../../domain/repositories/library_item_repository.dart';
-import '../data_sources/book/book_data_source.dart';
-import '../data_sources/folder/folder_data_source.dart';
-import '../data_sources/server/server_data_source.dart';
+import '../../../../shared/data/data_sources/book_data_source.dart';
+import '../data_sources/folder_data_source.dart';
+import '../data_sources/server_data_source.dart';
 
 class LibraryItemRepositoryImpl implements LibraryItemRepository {
   final BookDataSource bookDataSource;
@@ -18,34 +18,28 @@ class LibraryItemRepositoryImpl implements LibraryItemRepository {
   });
 
   @override
-  Stream<List<LibraryItem>> watchLibraryItemsByParentId(int parentId) {
+  Stream<List<LibraryItem>> watchLibraryItems(int? parentId) {
     final controller = StreamController<List<LibraryItem>>();
-    final books = bookDataSource.watchBooksByFolderId(parentId);
-    final folders = folderDataSource.watchFoldersByParentId(parentId);
-    books.listen((books) {
-      folders.listen((folders) {
-        final items = [...books, ...folders.map((folder) => folder.toEntity())];
-        items.sort((a, b) => a.getName().compareTo(b.getName()));
-        controller.sink.add(items);
-      });
-    });
-    return controller.stream;
-  }
-
-  @override
-  Stream<List<LibraryItem>> watchRootLibraryItems() {
-    final controller = StreamController<List<LibraryItem>>();
-    final folders = folderDataSource.watchFoldersByParentId(null);
-    final servers = serverDataSource.watchAllServers();
-    folders.listen((folders) {
-      servers.listen((servers) {
-        final items = [
-          ...folders.map((folder) => folder.toEntity()),
-          ...servers,
-        ];
-        items.sort((a, b) => a.getName().compareTo(b.getName()));
-        controller.sink.add(items);
-      });
+    folderDataSource.watchFoldersByParentId(parentId).listen((folders) {
+      if (parentId == null) {
+        serverDataSource.watchAllServers().listen((servers) {
+          final items = [
+            ...servers,
+            ...folders.map((folder) => folder.toEntity()),
+          ];
+          items.sort((a, b) => a.getName().compareTo(b.getName()));
+          controller.sink.add(items);
+        });
+      } else {
+        bookDataSource.watchBooksByFolderId(parentId).listen((books) {
+          final items = [
+            ...books,
+            ...folders.map((folder) => folder.toEntity()),
+          ];
+          items.sort((a, b) => a.getName().compareTo(b.getName()));
+          controller.sink.add(items);
+        });
+      }
     });
     return controller.stream;
   }
