@@ -1,10 +1,10 @@
 import '../../entities/server/server.dart';
 import '../../repositories/server_repository.dart';
 
-class AddServer {
+class AddServerUseCase {
   final ServerRepository repository;
 
-  const AddServer(this.repository);
+  const AddServerUseCase(this.repository);
 
   Future<Server> call({
     String? apiKey,

@@ -15,7 +15,7 @@ T _$identity<T>(T value) => value;
 /// @nodoc
 mixin _$AppTheme {
 
- Color get color; bool get dynamicMode; ThemeMode get mode;
+ Color get color; bool get dynamicColor; ThemeMode get mode; bool get oledDarkMode;
 /// Create a copy of AppTheme
 /// with the given fields replaced by the non-null parameter values.
 @JsonKey(includeFromJson: false, includeToJson: false)
@@ -27,20 +27,20 @@ $AppThemeCopyWith<AppTheme> get copyWith => _$AppThemeCopyWithImpl<AppTheme>(thi
 @override
 bool operator ==(Object other) {
   final _this = this as AppTheme;
-  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppTheme&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.dynamicMode, _this.dynamicMode) || other.dynamicMode == _this.dynamicMode)&&(identical(other.mode, _this.mode) || other.mode == _this.mode));
+  return identical(this, other) || (other.runtimeType == runtimeType&&other is AppTheme&&(identical(other.color, _this.color) || other.color == _this.color)&&(identical(other.dynamicColor, _this.dynamicColor) || other.dynamicColor == _this.dynamicColor)&&(identical(other.mode, _this.mode) || other.mode == _this.mode)&&(identical(other.oledDarkMode, _this.oledDarkMode) || other.oledDarkMode == _this.oledDarkMode));
 }
 
 
 @override
 int get hashCode {
   final _this = this as AppTheme;
-  return Object.hash(runtimeType,_this.color,_this.dynamicMode,_this.mode);
+  return Object.hash(runtimeType,_this.color,_this.dynamicColor,_this.mode,_this.oledDarkMode);
 }
 
 @override
 String toString() {
   final _this = this as AppTheme;
-  return 'AppTheme(color: ${_this.color}, dynamicMode: ${_this.dynamicMode}, mode: ${_this.mode})';
+  return 'AppTheme(color: ${_this.color}, dynamicColor: ${_this.dynamicColor}, mode: ${_this.mode}, oledDarkMode: ${_this.oledDarkMode})';
 }
 
 
@@ -51,7 +51,7 @@ abstract mixin class $AppThemeCopyWith<$Res>  {
   factory $AppThemeCopyWith(AppTheme value, $Res Function(AppTheme) _then) = _$AppThemeCopyWithImpl;
 @useResult
 $Res call({
- Color color, bool dynamicMode, ThemeMode mode
+ Color color, bool dynamicColor, ThemeMode mode, bool oledDarkMode
 });
 
 
@@ -68,12 +68,13 @@ class _$AppThemeCopyWithImpl<$Res>
 
 /// Create a copy of AppTheme
 /// with the given fields replaced by the non-null parameter values.
-@pragma('vm:prefer-inline') @override $Res call({Object? color = null,Object? dynamicMode = null,Object? mode = null,}) {
+@pragma('vm:prefer-inline') @override $Res call({Object? color = null,Object? dynamicColor = null,Object? mode = null,Object? oledDarkMode = null,}) {
   return _then(AppTheme(
 color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
-as Color,dynamicMode: null == dynamicMode ? _self.dynamicMode : dynamicMode // ignore: cast_nullable_to_non_nullable
+as Color,dynamicColor: null == dynamicColor ? _self.dynamicColor : dynamicColor // ignore: cast_nullable_to_non_nullable
 as bool,mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
-as ThemeMode,
+as ThemeMode,oledDarkMode: null == oledDarkMode ? _self.oledDarkMode : oledDarkMode // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 
@@ -158,10 +159,10 @@ return $default(_that);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Color color,  bool dynamicMode,  ThemeMode mode)?  $default,{required TResult orElse(),}) {final _that = this;
+@optionalTypeArgs TResult maybeWhen<TResult extends Object?>(TResult Function( Color color,  bool dynamicColor,  ThemeMode mode,  bool oledDarkMode)?  $default,{required TResult orElse(),}) {final _that = this;
 switch (_that) {
 case _AppTheme() when $default != null:
-return $default(_that.color,_that.dynamicMode,_that.mode);case _:
+return $default(_that.color,_that.dynamicColor,_that.mode,_that.oledDarkMode);case _:
   return orElse();
 
 }
@@ -179,10 +180,10 @@ return $default(_that.color,_that.dynamicMode,_that.mode);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Color color,  bool dynamicMode,  ThemeMode mode)  $default,) {final _that = this;
+@optionalTypeArgs TResult when<TResult extends Object?>(TResult Function( Color color,  bool dynamicColor,  ThemeMode mode,  bool oledDarkMode)  $default,) {final _that = this;
 switch (_that) {
 case _AppTheme():
-return $default(_that.color,_that.dynamicMode,_that.mode);case _:
+return $default(_that.color,_that.dynamicColor,_that.mode,_that.oledDarkMode);case _:
   throw StateError('Unexpected subclass');
 
 }
@@ -199,10 +200,10 @@ return $default(_that.color,_that.dynamicMode,_that.mode);case _:
 /// }
 /// ```
 
-@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Color color,  bool dynamicMode,  ThemeMode mode)?  $default,) {final _that = this;
+@optionalTypeArgs TResult? whenOrNull<TResult extends Object?>(TResult? Function( Color color,  bool dynamicColor,  ThemeMode mode,  bool oledDarkMode)?  $default,) {final _that = this;
 switch (_that) {
 case _AppTheme() when $default != null:
-return $default(_that.color,_that.dynamicMode,_that.mode);case _:
+return $default(_that.color,_that.dynamicColor,_that.mode,_that.oledDarkMode);case _:
   return null;
 
 }
@@ -214,12 +215,13 @@ return $default(_that.color,_that.dynamicMode,_that.mode);case _:
 
 
 class _AppTheme implements AppTheme {
-  const _AppTheme({this.color = const Color(0xff6750a4), this.dynamicMode = false, this.mode = ThemeMode.system});
+  const _AppTheme({required this.color, required this.dynamicColor, required this.mode, required this.oledDarkMode});
   
 
-@override@JsonKey() final  Color color;
-@override@JsonKey() final  bool dynamicMode;
-@override@JsonKey() final  ThemeMode mode;
+@override final  Color color;
+@override final  bool dynamicColor;
+@override final  ThemeMode mode;
+@override final  bool oledDarkMode;
 
 /// Create a copy of AppTheme
 /// with the given fields replaced by the non-null parameter values.
@@ -231,18 +233,18 @@ _$AppThemeCopyWith<_AppTheme> get copyWith => __$AppThemeCopyWithImpl<_AppTheme>
 
 @override
 bool operator ==(Object other) {
-    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppTheme&&(identical(other.color, color) || other.color == color)&&(identical(other.dynamicMode, dynamicMode) || other.dynamicMode == dynamicMode)&&(identical(other.mode, mode) || other.mode == mode));
+    return identical(this, other) || (other.runtimeType == runtimeType&&other is _AppTheme&&(identical(other.color, color) || other.color == color)&&(identical(other.dynamicColor, dynamicColor) || other.dynamicColor == dynamicColor)&&(identical(other.mode, mode) || other.mode == mode)&&(identical(other.oledDarkMode, oledDarkMode) || other.oledDarkMode == oledDarkMode));
 }
 
 
 @override
 int get hashCode {
-    return Object.hash(runtimeType,color,dynamicMode,mode);
+    return Object.hash(runtimeType,color,dynamicColor,mode,oledDarkMode);
 }
 
 @override
 String toString() {
-    return 'AppTheme(color: $color, dynamicMode: $dynamicMode, mode: $mode)';
+    return 'AppTheme(color: $color, dynamicColor: $dynamicColor, mode: $mode, oledDarkMode: $oledDarkMode)';
 }
 
 
@@ -253,7 +255,7 @@ abstract mixin class _$AppThemeCopyWith<$Res> implements $AppThemeCopyWith<$Res>
   factory _$AppThemeCopyWith(_AppTheme value, $Res Function(_AppTheme) _then) = __$AppThemeCopyWithImpl;
 @override @useResult
 $Res call({
- Color color, bool dynamicMode, ThemeMode mode
+ Color color, bool dynamicColor, ThemeMode mode, bool oledDarkMode
 });
 
 
@@ -270,12 +272,13 @@ class __$AppThemeCopyWithImpl<$Res>
 
 /// Create a copy of AppTheme
 /// with the given fields replaced by the non-null parameter values.
-@override @pragma('vm:prefer-inline') $Res call({Object? color = null,Object? dynamicMode = null,Object? mode = null,}) {
+@override @pragma('vm:prefer-inline') $Res call({Object? color = null,Object? dynamicColor = null,Object? mode = null,Object? oledDarkMode = null,}) {
   return _then(_AppTheme(
 color: null == color ? _self.color : color // ignore: cast_nullable_to_non_nullable
-as Color,dynamicMode: null == dynamicMode ? _self.dynamicMode : dynamicMode // ignore: cast_nullable_to_non_nullable
+as Color,dynamicColor: null == dynamicColor ? _self.dynamicColor : dynamicColor // ignore: cast_nullable_to_non_nullable
 as bool,mode: null == mode ? _self.mode : mode // ignore: cast_nullable_to_non_nullable
-as ThemeMode,
+as ThemeMode,oledDarkMode: null == oledDarkMode ? _self.oledDarkMode : oledDarkMode // ignore: cast_nullable_to_non_nullable
+as bool,
   ));
 }
 

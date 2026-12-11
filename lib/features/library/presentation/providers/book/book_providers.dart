@@ -1,11 +1,7 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../../core/providers/database_provider.dart';
-import '../../../data/datasources/book/book_data_source.dart';
-import '../../../data/repositories/book_repository_impl.dart';
-import '../../../domain/entities/book/book.dart';
-import '../../../domain/repositories/book_repository.dart';
-import '../../../domain/usecases/book/get_book_cover.dart';
+import '../../../data/data_sources/book/book_data_source.dart';
 
 part 'book_providers.g.dart';
 

@@ -1,18 +1,8 @@
-import 'dart:io';
-import 'dart:isolate';
-
 import 'package:drift/drift.dart';
-import 'package:flutter/services.dart';
-import 'package:path_provider/path_provider.dart';
-import 'package:saf_stream/saf_stream.dart';
-import 'package:saf_util/saf_util.dart';
-import 'package:unseal/unseal.dart' show BookSession;
 
 import '../../../../../core/database/database.dart';
 import '../../../domain/entities/book/book.dart';
-import '../../../presentation/providers/folder/folder_providers.dart';
 import '../../models/book/book_model.dart';
-import '../../models/book/books_table.dart';
 
 class BookDataSource {
   final Database database;

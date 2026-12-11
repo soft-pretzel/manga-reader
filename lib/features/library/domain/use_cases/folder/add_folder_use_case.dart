@@ -1,10 +1,10 @@
 import '../../entities/folder/folder.dart';
 import '../../repositories/folder_repository.dart';
 
-class AddFolder {
+class AddFolderUseCase {
   final FolderRepository repository;
 
-  const AddFolder(this.repository);
+  const AddFolderUseCase(this.repository);
 
   Future<Folder?> call() async {
     return await repository.addFolder();

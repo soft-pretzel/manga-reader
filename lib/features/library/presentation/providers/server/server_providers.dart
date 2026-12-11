@@ -1,12 +1,12 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../../core/providers/database_provider.dart';
-import '../../../data/datasources/server/server_data_source.dart';
+import '../../../data/data_sources/server/server_data_source.dart';
 import '../../../data/repositories/server_repository_impl.dart';
 import '../../../domain/entities/server/server.dart';
 import '../../../domain/repositories/server_repository.dart';
-import '../../../domain/usecases/server/add_server.dart';
-import '../../../domain/usecases/server/delete_server.dart';
+import '../../../domain/use_cases/server/add_server_use_case.dart';
+import '../../../domain/use_cases/server/delete_server_use_case.dart';
 
 part 'server_providers.g.dart';
 
@@ -20,7 +20,7 @@ Future<Server> addServer(
   required String url,
   String? username,
 }) {
-  return AddServer(ref.watch(serverRepositoryProvider))(
+  return AddServerUseCase(ref.watch(serverRepositoryProvider))(
     apiKey: apiKey,
     name: name,
     password: password,
@@ -32,7 +32,7 @@ Future<Server> addServer(
 
 @riverpod
 Future<int> deleteServer(Ref ref, int id) {
-  return DeleteServer(ref.watch(serverRepositoryProvider))(id);
+  return DeleteServerUseCase(ref.watch(serverRepositoryProvider))(id);
 }
 
 @riverpod

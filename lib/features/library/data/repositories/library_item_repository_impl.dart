@@ -2,9 +2,9 @@ import 'dart:async';
 
 import '../../domain/entities/library_item/library_item.dart';
 import '../../domain/repositories/library_item_repository.dart';
-import '../datasources/book/book_data_source.dart';
-import '../datasources/folder/folder_data_source.dart';
-import '../datasources/server/server_data_source.dart';
+import '../data_sources/book/book_data_source.dart';
+import '../data_sources/folder/folder_data_source.dart';
+import '../data_sources/server/server_data_source.dart';
 
 class LibraryItemRepositoryImpl implements LibraryItemRepository {
   final BookDataSource bookDataSource;

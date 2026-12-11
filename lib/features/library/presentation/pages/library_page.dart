@@ -46,7 +46,7 @@ class LibraryPage extends ConsumerWidget {
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
-                            content: Text('Added folder \'${folder.name}\''),
+                            content: Text('Parsing folder \'${folder.name}\''),
                           ),
                         );
                       }
@@ -79,24 +79,23 @@ class LibraryPage extends ConsumerWidget {
               if (items.isEmpty) {
                 return const Center(child: Text('Library is empty'));
               }
-              return Material(
-                child: ListView.separated(
-                  itemBuilder: (context, index) {
-                    final item = items[index];
-                    switch (item.runtimeType) {
-                      case Book:
-                        return BookListTile(book: item as Book);
-                      case Folder:
-                        return FolderListTile(folder: item as Folder);
-                      case Server:
-                        return ServerListTile(server: item as Server);
-                      default:
-                        return null;
-                    }
-                  },
-                  itemCount: items.length,
-                  separatorBuilder: (_, _) => const Divider(height: 0),
-                ),
+              return ListView.separated(
+                itemBuilder: (context, index) {
+                  final item = items[index];
+                  switch (item.runtimeType) {
+                    case Book:
+                      return BookListTile(book: item as Book);
+                    case Folder:
+                      return FolderListTile(folder: item as Folder);
+                    case Server:
+                      return ServerListTile(server: item as Server);
+                    default:
+                      return null;
+                  }
+                },
+                itemCount: items.length,
+                padding: const .all(0),
+                separatorBuilder: (_, _) => const Divider(height: 0),
               );
             },
             error: (error, _) => Center(child: Text('Error: $error')),

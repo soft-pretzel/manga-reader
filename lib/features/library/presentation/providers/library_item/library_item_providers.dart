@@ -3,8 +3,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../../data/repositories/library_item_repository_impl.dart';
 import '../../../domain/entities/library_item/library_item.dart';
 import '../../../domain/repositories/library_item_repository.dart';
-import '../../../domain/usecases/library_item/watch_library_items_by_parent_id.dart.dart';
-import '../../../domain/usecases/library_item/watch_root_library_items.dart';
+import '../../../domain/use_cases/library_item/watch_library_items_by_parent_id_use_case.dart';
+import '../../../domain/use_cases/library_item/watch_root_library_items_use_case.dart';
 import '../book/book_providers.dart';
 import '../folder/folder_providers.dart';
 import '../server/server_providers.dart';
@@ -23,10 +23,12 @@ LibraryItemRepository libraryItemRepository(Ref ref) {
 @riverpod
 Stream<List<LibraryItem>> watchLibraryItems(Ref ref, int? folderId) {
   if (folderId != null) {
-    return WatchLibraryItemsByParentId(
+    return WatchLibraryItemsByParentIdUseCase(
       ref.watch(libraryItemRepositoryProvider),
     )(folderId);
   } else {
-    return WatchRootLibraryItems(ref.watch(libraryItemRepositoryProvider))();
+    return WatchRootLibraryItemsUseCase(
+      ref.watch(libraryItemRepositoryProvider),
+    )();
   }
 }

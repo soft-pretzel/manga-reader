@@ -1,9 +1,9 @@
 import '../../repositories/folder_repository.dart';
 
-class GetFolderCovers {
+class WatchFolderCoversUseCase {
   final FolderRepository repository;
 
-  const GetFolderCovers(this.repository);
+  const WatchFolderCoversUseCase(this.repository);
 
   Stream<List<String?>> call(int id) {
     return repository.watchFolderCovers(id);

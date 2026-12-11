@@ -1,10 +1,10 @@
 import '../../entities/library_item/library_item.dart';
 import '../../repositories/library_item_repository.dart';
 
-class WatchLibraryItemsByParentId {
+class WatchLibraryItemsByParentIdUseCase {
   final LibraryItemRepository libraryItemRepository;
 
-  const WatchLibraryItemsByParentId(this.libraryItemRepository);
+  const WatchLibraryItemsByParentIdUseCase(this.libraryItemRepository);
 
   Stream<List<LibraryItem>> call(int parentId) {
     return libraryItemRepository.watchLibraryItemsByParentId(parentId);

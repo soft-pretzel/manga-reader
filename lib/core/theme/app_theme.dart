@@ -6,8 +6,9 @@ part 'app_theme.freezed.dart';
 @freezed
 abstract class AppTheme with _$AppTheme {
   const factory AppTheme({
-    @Default(Color(0xff6750a4)) Color color,
-    @Default(false) bool dynamicMode,
-    @Default(ThemeMode.system) ThemeMode mode,
+    required Color color,
+    required bool dynamicColor,
+    required ThemeMode mode,
+    required bool oledDarkMode,
   }) = _AppTheme;
 }

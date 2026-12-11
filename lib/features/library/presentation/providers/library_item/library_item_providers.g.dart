@@ -114,7 +114,7 @@ final class WatchLibraryItemsProvider
   }
 }
 
-String _$watchLibraryItemsHash() => r'd4a504518e79cb3ac5204b1658b085ff18b2ccda';
+String _$watchLibraryItemsHash() => r'bb4abd025e5bd5535cbcb508ff0b2c47e0ed174a';
 
 final class WatchLibraryItemsFamily extends $Family
     with $FunctionalFamilyOverride<Stream<List<LibraryItem>>, int?> {
