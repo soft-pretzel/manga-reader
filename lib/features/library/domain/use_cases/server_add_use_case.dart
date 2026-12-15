@@ -14,8 +14,8 @@ class ServerAddUseCase {
     required ServerType type,
     required String url,
     String? username,
-  }) async {
-    return await repository.addServer(
+  }) {
+    return repository.addServer(
       apiKey: apiKey,
       name: name,
       password: password,

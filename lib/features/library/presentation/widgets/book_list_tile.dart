@@ -1,8 +1,10 @@
 import 'dart:io';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../../core/routing/routes.dart';
 import '../../../../shared/domain/entities/book.dart';
 import 'library_list_tile.dart';
 
@@ -33,6 +35,17 @@ class BookListTile extends ConsumerWidget {
           ),
         ),
       ],
+      onTap: () {
+        context.pushNamed(
+          RouteNames.reader,
+          pathParameters: {'bookId': '${book.id}'},
+        );
+      },
+      subtitle: Text(
+        book.pageCount == 1
+            ? '${book.pageCount} page'
+            : '${book.pageCount} pages',
+      ),
       title: Text(book.title),
       trailing: Text(
         book.status.label,

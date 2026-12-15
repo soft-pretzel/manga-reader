@@ -9,54 +9,6 @@ part of 'library_item_providers.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(libraryItemRepository)
-final libraryItemRepositoryProvider = LibraryItemRepositoryProvider._();
-
-final class LibraryItemRepositoryProvider
-    extends
-        $FunctionalProvider<
-          LibraryItemRepository,
-          LibraryItemRepository,
-          LibraryItemRepository
-        >
-    with $Provider<LibraryItemRepository> {
-  LibraryItemRepositoryProvider._()
-    : super(
-        from: null,
-        argument: null,
-        retry: null,
-        name: r'libraryItemRepositoryProvider',
-        isAutoDispose: true,
-        dependencies: null,
-        $allTransitiveDependencies: null,
-      );
-
-  @override
-  String debugGetCreateSourceHash() => _$libraryItemRepositoryHash();
-
-  @$internal
-  @override
-  $ProviderElement<LibraryItemRepository> $createElement(
-    $ProviderPointer pointer,
-  ) => $ProviderElement(pointer);
-
-  @override
-  LibraryItemRepository create(Ref ref) {
-    return libraryItemRepository(ref);
-  }
-
-  /// {@macro riverpod.override_with_value}
-  Override overrideWithValue(LibraryItemRepository value) {
-    return $ProviderOverride(
-      origin: this,
-      providerOverride: $SyncValueProvider<LibraryItemRepository>(value),
-    );
-  }
-}
-
-String _$libraryItemRepositoryHash() =>
-    r'16f891eec0bf3f6e4d9aab81f6d5788c152a8ff8';
-
 @ProviderFor(watchLibraryItems)
 final watchLibraryItemsProvider = WatchLibraryItemsFamily._();
 

@@ -12,16 +12,18 @@ class BookDataSource {
   Future<BookModel?> addBook({
     required int folderId,
     required DateTime lastModified,
+    required int pageCount,
     required String path,
     required String series,
     required String title,
-  }) async {
-    return await database
+  }) {
+    return database
         .into(database.books)
         .insertReturningOrNull(
           BooksCompanion.insert(
             folderId: folderId,
             lastModified: lastModified,
+            pageCount: pageCount,
             path: path,
             series: series,
             title: title,
@@ -30,22 +32,35 @@ class BookDataSource {
         );
   }
 
-  Future<int> deleteBook(int id) async {
-    return await (database.delete(
+  Future<int> deleteBook(int id) {
+    return (database.delete(
       database.books,
     )..where((book) => book.id.equals(id))).go();
   }
 
-  Future<List<Book>> getBooksByFolderId(int folderId) async {
-    final query = database.select(database.books)
-      ..where((book) => book.folderId.equals(folderId));
-    return query.map((model) => model.toEntity()).get();
+  Future<Book> getBook(int id) {
+    return (database.select(database.books)
+          ..where((book) => book.id.equals(id)))
+        .map((book) => book.toEntity())
+        .getSingle();
   }
 
-  Future<int> updateBook(BooksCompanion entity) async {
-    return (database.update(
-      database.books,
-    )..where((book) => book.id.equals(entity.id.value))).write(entity);
+  Future<List<Book>> getBooksByFolderId(int folderId) {
+    return (database.select(database.books)
+          ..where((book) => book.folderId.equals(folderId)))
+        .map((book) => book.toEntity())
+        .get();
+  }
+
+  Future<void> setCurrentPage(int id, int currentPage) {
+    return (database.update(database.books)
+          ..where((book) => book.id.equals(id)))
+        .write(BooksCompanion(currentPage: Value(currentPage)));
+  }
+
+  Future<void> setReadingStatus(int id, int status) async {
+    await (database.update(database.books)..where((book) => book.id.equals(id)))
+        .write(BooksCompanion(status: Value(status)));
   }
 
   Future<int> updateBookCover(int id, Future<String> cover) async {

@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../../../../core/providers/theme_provider.dart' hide Theme;
+import '../../../../core/theme/theme.dart' hide Theme;
 
 class SettingsPage extends ConsumerWidget {
   const SettingsPage({super.key});
@@ -34,7 +34,7 @@ class SettingsPage extends ConsumerWidget {
                     themeProvider.select((theme) => theme.mode),
                   ),
                   onSelected: (value) {
-                    ref.read(themeProvider.notifier).setThemeMode(value!);
+                    ref.read(themeProvider.notifier).setMode(value!);
                   },
                 ),
               ),

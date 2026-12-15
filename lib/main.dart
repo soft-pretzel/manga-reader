@@ -3,19 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'core/providers/shared_preferences_provider.dart';
-import 'core/providers/theme_provider.dart';
 import 'core/routing/router.dart';
+import 'core/services/shared_preferences_service.dart';
+import 'core/theme/theme.dart';
 
 void main() async {
-  final sharedPreferences = await SharedPreferencesWithCache.create(
+  final prefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(),
   );
   runApp(
     ProviderScope(
-      overrides: [
-        sharedPreferencesProvider.overrideWithValue(sharedPreferences),
-      ],
+      overrides: [sharedPreferencesWithCacheProvider.overrideWithValue(prefs)],
       child: const MainApp(),
     ),
   );
@@ -26,25 +24,23 @@ class MainApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = ref.watch(themeProvider);
     return DynamicColorBuilder(
       builder: (lightDynamic, darkDynamic) {
-        final color = ref.watch(themeProvider.select((theme) => theme.color));
-        final dynamicMode = ref.watch(
-          themeProvider.select((theme) => theme.dynamicColor),
-        );
-        ColorScheme lightColorScheme = lightDynamic != null && dynamicMode
+        ColorScheme lightColorScheme =
+            lightDynamic != null && theme.dynamicColor
             ? lightDynamic.harmonized()
-            : ColorScheme.fromSeed(seedColor: color);
-        ColorScheme darkColorScheme = darkDynamic != null && dynamicMode
+            : ColorScheme.fromSeed(seedColor: theme.color);
+        ColorScheme darkColorScheme = darkDynamic != null && theme.dynamicColor
             ? darkDynamic.harmonized()
-            : ColorScheme.fromSeed(brightness: .dark, seedColor: color);
-        if (ref.watch(themeProvider.select((theme) => theme.oledDarkMode))) {
+            : ColorScheme.fromSeed(brightness: .dark, seedColor: theme.color);
+        if (theme.oledDarkMode) {
           darkColorScheme = darkColorScheme.copyWith(surface: Colors.black);
         }
         return MaterialApp.router(
           theme: ThemeData(colorScheme: lightColorScheme),
           darkTheme: ThemeData(colorScheme: darkColorScheme),
-          themeMode: ref.watch(themeProvider.select((theme) => theme.mode)),
+          themeMode: theme.mode,
           routerConfig: router,
         );
       },

@@ -1,6 +1,6 @@
 // GENERATED CODE - DO NOT MODIFY BY HAND
 
-part of 'theme_provider.dart';
+part of 'theme.dart';
 
 // **************************************************************************
 // RiverpodGenerator
@@ -40,7 +40,7 @@ final class ThemeProvider extends $NotifierProvider<Theme, AppTheme> {
   }
 }
 
-String _$themeHash() => r'74554f045bf2ebe2fc8c4a48786b9df8d06d012f';
+String _$themeHash() => r'b8ab47e07413068325680f2349b3eb455b9373f8';
 
 abstract class _$Theme extends $Notifier<AppTheme> {
   AppTheme build();

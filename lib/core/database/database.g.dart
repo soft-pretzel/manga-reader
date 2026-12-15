@@ -344,6 +344,18 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
     type: DriftSqlType.string,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _currentPageMeta = const VerificationMeta(
+    'currentPage',
+  );
+  @override
+  late final GeneratedColumn<int> currentPage = GeneratedColumn<int>(
+    'current_page',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: false,
+    defaultValue: const Constant(1),
+  );
   static const VerificationMeta _dateAddedMeta = const VerificationMeta(
     'dateAdded',
   );
@@ -392,6 +404,17 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
     type: DriftSqlType.dateTime,
     requiredDuringInsert: false,
   );
+  static const VerificationMeta _pageCountMeta = const VerificationMeta(
+    'pageCount',
+  );
+  @override
+  late final GeneratedColumn<int> pageCount = GeneratedColumn<int>(
+    'page_count',
+    aliasedName,
+    false,
+    type: DriftSqlType.int,
+    requiredDuringInsert: true,
+  );
   static const VerificationMeta _pathMeta = const VerificationMeta('path');
   @override
   late final GeneratedColumn<String> path = GeneratedColumn<String>(
@@ -434,10 +457,12 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
   List<GeneratedColumn> get $columns => [
     id,
     cover,
+    currentPage,
     dateAdded,
     folderId,
     lastModified,
     lastRead,
+    pageCount,
     path,
     series,
     status,
@@ -462,6 +487,15 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
       context.handle(
         _coverMeta,
         cover.isAcceptableOrUnknown(data['cover']!, _coverMeta),
+      );
+    }
+    if (data.containsKey('current_page')) {
+      context.handle(
+        _currentPageMeta,
+        currentPage.isAcceptableOrUnknown(
+          data['current_page']!,
+          _currentPageMeta,
+        ),
       );
     }
     if (data.containsKey('date_added')) {
@@ -494,6 +528,14 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
         _lastReadMeta,
         lastRead.isAcceptableOrUnknown(data['last_read']!, _lastReadMeta),
       );
+    }
+    if (data.containsKey('page_count')) {
+      context.handle(
+        _pageCountMeta,
+        pageCount.isAcceptableOrUnknown(data['page_count']!, _pageCountMeta),
+      );
+    } else if (isInserting) {
+      context.missing(_pageCountMeta);
     }
     if (data.containsKey('path')) {
       context.handle(
@@ -542,6 +584,10 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
         DriftSqlType.string,
         data['${effectivePrefix}cover'],
       ),
+      currentPage: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}current_page'],
+      )!,
       dateAdded: attachedDatabase.typeMapping.read(
         DriftSqlType.dateTime,
         data['${effectivePrefix}date_added'],
@@ -558,6 +604,10 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
         DriftSqlType.dateTime,
         data['${effectivePrefix}last_read'],
       ),
+      pageCount: attachedDatabase.typeMapping.read(
+        DriftSqlType.int,
+        data['${effectivePrefix}page_count'],
+      )!,
       path: attachedDatabase.typeMapping.read(
         DriftSqlType.string,
         data['${effectivePrefix}path'],
@@ -586,10 +636,12 @@ class $BooksTable extends Books with TableInfo<$BooksTable, BookModel> {
 class BooksCompanion extends UpdateCompanion<BookModel> {
   final Value<int> id;
   final Value<String?> cover;
+  final Value<int> currentPage;
   final Value<DateTime> dateAdded;
   final Value<int> folderId;
   final Value<DateTime> lastModified;
   final Value<DateTime?> lastRead;
+  final Value<int> pageCount;
   final Value<String> path;
   final Value<String> series;
   final Value<int> status;
@@ -597,10 +649,12 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
   const BooksCompanion({
     this.id = const Value.absent(),
     this.cover = const Value.absent(),
+    this.currentPage = const Value.absent(),
     this.dateAdded = const Value.absent(),
     this.folderId = const Value.absent(),
     this.lastModified = const Value.absent(),
     this.lastRead = const Value.absent(),
+    this.pageCount = const Value.absent(),
     this.path = const Value.absent(),
     this.series = const Value.absent(),
     this.status = const Value.absent(),
@@ -609,26 +663,31 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
   BooksCompanion.insert({
     this.id = const Value.absent(),
     this.cover = const Value.absent(),
+    this.currentPage = const Value.absent(),
     this.dateAdded = const Value.absent(),
     required int folderId,
     required DateTime lastModified,
     this.lastRead = const Value.absent(),
+    required int pageCount,
     required String path,
     required String series,
     this.status = const Value.absent(),
     required String title,
   }) : folderId = Value(folderId),
        lastModified = Value(lastModified),
+       pageCount = Value(pageCount),
        path = Value(path),
        series = Value(series),
        title = Value(title);
   static Insertable<BookModel> custom({
     Expression<int>? id,
     Expression<String>? cover,
+    Expression<int>? currentPage,
     Expression<DateTime>? dateAdded,
     Expression<int>? folderId,
     Expression<DateTime>? lastModified,
     Expression<DateTime>? lastRead,
+    Expression<int>? pageCount,
     Expression<String>? path,
     Expression<String>? series,
     Expression<int>? status,
@@ -637,10 +696,12 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
     return RawValuesInsertable({
       if (id != null) 'id': id,
       if (cover != null) 'cover': cover,
+      if (currentPage != null) 'current_page': currentPage,
       if (dateAdded != null) 'date_added': dateAdded,
       if (folderId != null) 'folder_id': folderId,
       if (lastModified != null) 'last_modified': lastModified,
       if (lastRead != null) 'last_read': lastRead,
+      if (pageCount != null) 'page_count': pageCount,
       if (path != null) 'path': path,
       if (series != null) 'series': series,
       if (status != null) 'status': status,
@@ -651,10 +712,12 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
   BooksCompanion copyWith({
     Value<int>? id,
     Value<String?>? cover,
+    Value<int>? currentPage,
     Value<DateTime>? dateAdded,
     Value<int>? folderId,
     Value<DateTime>? lastModified,
     Value<DateTime?>? lastRead,
+    Value<int>? pageCount,
     Value<String>? path,
     Value<String>? series,
     Value<int>? status,
@@ -663,10 +726,12 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
     return BooksCompanion(
       id: id ?? this.id,
       cover: cover ?? this.cover,
+      currentPage: currentPage ?? this.currentPage,
       dateAdded: dateAdded ?? this.dateAdded,
       folderId: folderId ?? this.folderId,
       lastModified: lastModified ?? this.lastModified,
       lastRead: lastRead ?? this.lastRead,
+      pageCount: pageCount ?? this.pageCount,
       path: path ?? this.path,
       series: series ?? this.series,
       status: status ?? this.status,
@@ -683,6 +748,9 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
     if (cover.present) {
       map['cover'] = Variable<String>(cover.value);
     }
+    if (currentPage.present) {
+      map['current_page'] = Variable<int>(currentPage.value);
+    }
     if (dateAdded.present) {
       map['date_added'] = Variable<DateTime>(dateAdded.value);
     }
@@ -694,6 +762,9 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
     }
     if (lastRead.present) {
       map['last_read'] = Variable<DateTime>(lastRead.value);
+    }
+    if (pageCount.present) {
+      map['page_count'] = Variable<int>(pageCount.value);
     }
     if (path.present) {
       map['path'] = Variable<String>(path.value);
@@ -715,10 +786,12 @@ class BooksCompanion extends UpdateCompanion<BookModel> {
     return (StringBuffer('BooksCompanion(')
           ..write('id: $id, ')
           ..write('cover: $cover, ')
+          ..write('currentPage: $currentPage, ')
           ..write('dateAdded: $dateAdded, ')
           ..write('folderId: $folderId, ')
           ..write('lastModified: $lastModified, ')
           ..write('lastRead: $lastRead, ')
+          ..write('pageCount: $pageCount, ')
           ..write('path: $path, ')
           ..write('series: $series, ')
           ..write('status: $status, ')
@@ -1528,10 +1601,12 @@ typedef $$FoldersTableProcessedTableManager =
 typedef $$BooksTableCreateCompanionBuilder = BooksCompanion Function({
   Value<int> id,
   Value<String?> cover,
+  Value<int> currentPage,
   Value<DateTime> dateAdded,
   required int folderId,
   required DateTime lastModified,
   Value<DateTime?> lastRead,
+  required int pageCount,
   required String path,
   required String series,
   Value<int> status,
@@ -1540,10 +1615,12 @@ typedef $$BooksTableCreateCompanionBuilder = BooksCompanion Function({
 typedef $$BooksTableUpdateCompanionBuilder = BooksCompanion Function({
   Value<int> id,
   Value<String?> cover,
+  Value<int> currentPage,
   Value<DateTime> dateAdded,
   Value<int> folderId,
   Value<DateTime> lastModified,
   Value<DateTime?> lastRead,
+  Value<int> pageCount,
   Value<String> path,
   Value<String> series,
   Value<int> status,
@@ -1590,6 +1667,11 @@ class $$BooksTableFilterComposer extends Composer<_$Database, $BooksTable> {
     builder: (column) => ColumnFilters(column),
   );
 
+  ColumnFilters<int> get currentPage => $composableBuilder(
+    column: $table.currentPage,
+    builder: (column) => ColumnFilters(column),
+  );
+
   ColumnFilters<DateTime> get dateAdded => $composableBuilder(
     column: $table.dateAdded,
     builder: (column) => ColumnFilters(column),
@@ -1602,6 +1684,11 @@ class $$BooksTableFilterComposer extends Composer<_$Database, $BooksTable> {
 
   ColumnFilters<DateTime> get lastRead => $composableBuilder(
     column: $table.lastRead,
+    builder: (column) => ColumnFilters(column),
+  );
+
+  ColumnFilters<int> get pageCount => $composableBuilder(
+    column: $table.pageCount,
     builder: (column) => ColumnFilters(column),
   );
 
@@ -1667,6 +1754,11 @@ class $$BooksTableOrderingComposer extends Composer<_$Database, $BooksTable> {
     builder: (column) => ColumnOrderings(column),
   );
 
+  ColumnOrderings<int> get currentPage => $composableBuilder(
+    column: $table.currentPage,
+    builder: (column) => ColumnOrderings(column),
+  );
+
   ColumnOrderings<DateTime> get dateAdded => $composableBuilder(
     column: $table.dateAdded,
     builder: (column) => ColumnOrderings(column),
@@ -1679,6 +1771,11 @@ class $$BooksTableOrderingComposer extends Composer<_$Database, $BooksTable> {
 
   ColumnOrderings<DateTime> get lastRead => $composableBuilder(
     column: $table.lastRead,
+    builder: (column) => ColumnOrderings(column),
+  );
+
+  ColumnOrderings<int> get pageCount => $composableBuilder(
+    column: $table.pageCount,
     builder: (column) => ColumnOrderings(column),
   );
 
@@ -1740,6 +1837,11 @@ class $$BooksTableAnnotationComposer extends Composer<_$Database, $BooksTable> {
   GeneratedColumn<String> get cover =>
       $composableBuilder(column: $table.cover, builder: (column) => column);
 
+  GeneratedColumn<int> get currentPage => $composableBuilder(
+    column: $table.currentPage,
+    builder: (column) => column,
+  );
+
   GeneratedColumn<DateTime> get dateAdded =>
       $composableBuilder(column: $table.dateAdded, builder: (column) => column);
 
@@ -1750,6 +1852,9 @@ class $$BooksTableAnnotationComposer extends Composer<_$Database, $BooksTable> {
 
   GeneratedColumn<DateTime> get lastRead =>
       $composableBuilder(column: $table.lastRead, builder: (column) => column);
+
+  GeneratedColumn<int> get pageCount =>
+      $composableBuilder(column: $table.pageCount, builder: (column) => column);
 
   GeneratedColumn<String> get path =>
       $composableBuilder(column: $table.path, builder: (column) => column);
@@ -1817,10 +1922,12 @@ class $$BooksTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String?> cover = const Value.absent(),
+                Value<int> currentPage = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
                 Value<int> folderId = const Value.absent(),
                 Value<DateTime> lastModified = const Value.absent(),
                 Value<DateTime?> lastRead = const Value.absent(),
+                Value<int> pageCount = const Value.absent(),
                 Value<String> path = const Value.absent(),
                 Value<String> series = const Value.absent(),
                 Value<int> status = const Value.absent(),
@@ -1828,10 +1935,12 @@ class $$BooksTableTableManager
               }) => BooksCompanion(
                 id: id,
                 cover: cover,
+                currentPage: currentPage,
                 dateAdded: dateAdded,
                 folderId: folderId,
                 lastModified: lastModified,
                 lastRead: lastRead,
+                pageCount: pageCount,
                 path: path,
                 series: series,
                 status: status,
@@ -1841,10 +1950,12 @@ class $$BooksTableTableManager
               ({
                 Value<int> id = const Value.absent(),
                 Value<String?> cover = const Value.absent(),
+                Value<int> currentPage = const Value.absent(),
                 Value<DateTime> dateAdded = const Value.absent(),
                 required int folderId,
                 required DateTime lastModified,
                 Value<DateTime?> lastRead = const Value.absent(),
+                required int pageCount,
                 required String path,
                 required String series,
                 Value<int> status = const Value.absent(),
@@ -1852,10 +1963,12 @@ class $$BooksTableTableManager
               }) => BooksCompanion.insert(
                 id: id,
                 cover: cover,
+                currentPage: currentPage,
                 dateAdded: dateAdded,
                 folderId: folderId,
                 lastModified: lastModified,
                 lastRead: lastRead,
+                pageCount: pageCount,
                 path: path,
                 series: series,
                 status: status,
@@ -2189,3 +2302,51 @@ class $DatabaseManager {
   $$ServersTableTableManager get servers =>
       $$ServersTableTableManager(_db, _db.servers);
 }
+
+// **************************************************************************
+// RiverpodGenerator
+// **************************************************************************
+
+// GENERATED CODE - DO NOT MODIFY BY HAND
+// ignore_for_file: type=lint, type=warning
+
+@ProviderFor(database)
+final databaseProvider = DatabaseProvider._();
+
+final class DatabaseProvider
+    extends $FunctionalProvider<Database, Database, Database>
+    with $Provider<Database> {
+  DatabaseProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'databaseProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$databaseHash();
+
+  @$internal
+  @override
+  $ProviderElement<Database> $createElement($ProviderPointer pointer) =>
+      $ProviderElement(pointer);
+
+  @override
+  Database create(Ref ref) {
+    return database(ref);
+  }
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(Database value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<Database>(value),
+    );
+  }
+}
+
+String _$databaseHash() => r'b15ba47445694b6249fe199bee11ee736b3a6616';

@@ -10,14 +10,16 @@ abstract class BookModel with _$BookModel {
   const BookModel._();
 
   const factory BookModel({
-    int? id,
+    required int id,
     String? cover,
+    required int currentPage,
     required DateTime dateAdded,
     required int folderId,
-    DateTime? lastModified,
+    required DateTime lastModified,
     DateTime? lastRead,
+    required int pageCount,
     required String path,
-    String? series,
+    required String series,
     required int status,
     required String title,
   }) = _BookModel;
@@ -25,10 +27,12 @@ abstract class BookModel with _$BookModel {
   Book toEntity() => Book(
     id: id,
     cover: cover,
+    currentPage: currentPage,
     dateAdded: dateAdded,
     folderId: folderId,
     lastModified: lastModified,
     lastRead: lastRead,
+    pageCount: pageCount,
     path: path,
     series: series,
     status: ReadingStatus.values[status],
@@ -38,10 +42,12 @@ abstract class BookModel with _$BookModel {
   factory BookModel.fromEntity(Book entity) => BookModel(
     id: entity.id,
     cover: entity.cover,
+    currentPage: entity.currentPage,
     dateAdded: entity.dateAdded,
     folderId: entity.folderId,
     lastModified: entity.lastModified,
     lastRead: entity.lastRead,
+    pageCount: entity.pageCount,
     path: entity.path,
     series: entity.series,
     status: entity.status.index,

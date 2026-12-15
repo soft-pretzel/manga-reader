@@ -6,7 +6,7 @@ class FolderParseUseCase {
 
   const FolderParseUseCase(this.repository);
 
-  Future<void> call(Folder folder) async {
-    return await repository.parseFolder(folder);
+  Future<void> call(Folder folder) {
+    return repository.parseFolder(folder);
   }
 }

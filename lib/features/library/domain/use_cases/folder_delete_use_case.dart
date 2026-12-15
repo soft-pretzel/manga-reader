@@ -5,7 +5,7 @@ class FolderDeleteUseCase {
 
   const FolderDeleteUseCase(this.repository);
 
-  Future<int> call(int id) async {
-    return await repository.deleteFolder(id);
+  Future<int> call(int id) {
+    return repository.deleteFolder(id);
   }
 }

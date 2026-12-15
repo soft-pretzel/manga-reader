@@ -5,7 +5,7 @@ class ServerDeleteUseCase {
 
   const ServerDeleteUseCase(this.repository);
 
-  Future<int> call(int id) async {
-    return await repository.deleteServer(id);
+  Future<int> call(int id) {
+    return repository.deleteServer(id);
   }
 }

@@ -1,6 +1,7 @@
 import 'package:drift/drift.dart';
 import 'package:drift_flutter/drift_flutter.dart';
 import 'package:path_provider/path_provider.dart';
+import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../shared/data/models/book_model.dart';
 import '../../features/library/data/models/folder_model.dart';
@@ -36,4 +37,11 @@ class Database extends _$Database {
       },
     );
   }
+}
+
+@riverpod
+Database database(Ref ref) {
+  final db = Database();
+  ref.onDispose(db.close);
+  return db;
 }

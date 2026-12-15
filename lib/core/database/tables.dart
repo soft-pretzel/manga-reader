@@ -8,11 +8,13 @@ import '../../shared/data/models/book_model.dart';
 class Books extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get cover => text().nullable()();
+  IntColumn get currentPage => integer().withDefault(const Constant(1))();
   DateTimeColumn get dateAdded => dateTime().withDefault(currentDateAndTime)();
   IntColumn get folderId =>
       integer().references(Folders, #id, onDelete: .cascade)();
   DateTimeColumn get lastModified => dateTime()();
   DateTimeColumn get lastRead => dateTime().nullable()();
+  IntColumn get pageCount => integer()();
   TextColumn get path => text().unique()();
   TextColumn get series => text()();
   IntColumn get status => integer().withDefault(const Constant(0))();

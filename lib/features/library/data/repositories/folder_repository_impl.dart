@@ -54,12 +54,13 @@ class FolderRepositoryImpl implements FolderRepository {
         final book = (await bookDataSource.addBook(
           folderId: folder.id!,
           lastModified: await localStorageService.getLastModified(item),
+          pageCount: await localStorageService.getBookPageCount(item),
           path: item,
           series: folder.name,
           title: await localStorageService.getName(item),
         ))!.toEntity();
         await bookDataSource.updateBookCover(
-          book.id!,
+          book.id,
           localStorageService.saveBookCover(book),
         );
       }

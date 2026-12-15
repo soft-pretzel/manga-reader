@@ -10,15 +10,16 @@ abstract class Book extends LibraryItem with _$Book {
   const Book._();
 
   const factory Book({
-    int? id,
+    required int id,
     String? cover,
+    required int currentPage,
     required DateTime dateAdded,
     required int folderId,
-    DateTime? lastModified,
+    required DateTime lastModified,
     DateTime? lastRead,
-    List<String>? pages,
+    required int pageCount,
     required String path,
-    String? series,
+    required String series,
     required ReadingStatus status,
     required String title,
   }) = _Book;

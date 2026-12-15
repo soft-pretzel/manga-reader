@@ -6,7 +6,7 @@ class FolderAddUseCase {
 
   const FolderAddUseCase(this.repository);
 
-  Future<Folder?> call() async {
-    return await repository.addFolder();
+  Future<Folder?> call() {
+    return repository.addFolder();
   }
 }
