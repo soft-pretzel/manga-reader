@@ -9,29 +9,27 @@ part of 'book_provider.dart';
 // GENERATED CODE - DO NOT MODIFY BY HAND
 // ignore_for_file: type=lint, type=warning
 
-@ProviderFor(getBook)
-final getBookProvider = GetBookFamily._();
+@ProviderFor(book)
+final bookProvider = BookFamily._();
 
-final class GetBookProvider
+final class BookProvider
     extends $FunctionalProvider<AsyncValue<Book>, Book, FutureOr<Book>>
     with $FutureModifier<Book>, $FutureProvider<Book> {
-  GetBookProvider._({
-    required GetBookFamily super.from,
-    required int super.argument,
-  }) : super(
-         retry: null,
-         name: r'getBookProvider',
-         isAutoDispose: true,
-         dependencies: null,
-         $allTransitiveDependencies: null,
-       );
+  BookProvider._({required BookFamily super.from, required int super.argument})
+    : super(
+        retry: null,
+        name: r'bookProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
 
   @override
-  String debugGetCreateSourceHash() => _$getBookHash();
+  String debugGetCreateSourceHash() => _$bookHash();
 
   @override
   String toString() {
-    return r'getBookProvider'
+    return r'bookProvider'
         ''
         '($argument)';
   }
@@ -44,12 +42,12 @@ final class GetBookProvider
   @override
   FutureOr<Book> create(Ref ref) {
     final argument = this.argument as int;
-    return getBook(ref, argument);
+    return book(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is GetBookProvider && other.argument == argument;
+    return other is BookProvider && other.argument == argument;
   }
 
   @override
@@ -58,29 +56,29 @@ final class GetBookProvider
   }
 }
 
-String _$getBookHash() => r'01e9d6a7115c366d0acc0206de0c0689d0f7ee0b';
+String _$bookHash() => r'21047d0ef13f5881d89bb1d41147b389bd73fb6f';
 
-final class GetBookFamily extends $Family
+final class BookFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<Book>, int> {
-  GetBookFamily._()
+  BookFamily._()
     : super(
         retry: null,
-        name: r'getBookProvider',
+        name: r'bookProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  GetBookProvider call(int id) => GetBookProvider._(argument: id, from: this);
+  BookProvider call(int id) => BookProvider._(argument: id, from: this);
 
   @override
-  String toString() => r'getBookProvider';
+  String toString() => r'bookProvider';
 }
 
-@ProviderFor(getPages)
-final getPagesProvider = GetPagesFamily._();
+@ProviderFor(pages)
+final pagesProvider = PagesFamily._();
 
-final class GetPagesProvider
+final class PagesProvider
     extends
         $FunctionalProvider<
           AsyncValue<List<Uint8List?>>,
@@ -88,23 +86,23 @@ final class GetPagesProvider
           Stream<List<Uint8List?>>
         >
     with $FutureModifier<List<Uint8List?>>, $StreamProvider<List<Uint8List?>> {
-  GetPagesProvider._({
-    required GetPagesFamily super.from,
+  PagesProvider._({
+    required PagesFamily super.from,
     required Book super.argument,
   }) : super(
          retry: null,
-         name: r'getPagesProvider',
+         name: r'pagesProvider',
          isAutoDispose: true,
          dependencies: null,
          $allTransitiveDependencies: null,
        );
 
   @override
-  String debugGetCreateSourceHash() => _$getPagesHash();
+  String debugGetCreateSourceHash() => _$pagesHash();
 
   @override
   String toString() {
-    return r'getPagesProvider'
+    return r'pagesProvider'
         ''
         '($argument)';
   }
@@ -118,12 +116,12 @@ final class GetPagesProvider
   @override
   Stream<List<Uint8List?>> create(Ref ref) {
     final argument = this.argument as Book;
-    return getPages(ref, argument);
+    return pages(ref, argument);
   }
 
   @override
   bool operator ==(Object other) {
-    return other is GetPagesProvider && other.argument == argument;
+    return other is PagesProvider && other.argument == argument;
   }
 
   @override
@@ -132,24 +130,23 @@ final class GetPagesProvider
   }
 }
 
-String _$getPagesHash() => r'9b662033574bc84ac57205d32fa2e421e2245d7c';
+String _$pagesHash() => r'cf88cacbefea0346a32c8b513cb3d096ea507a6c';
 
-final class GetPagesFamily extends $Family
+final class PagesFamily extends $Family
     with $FunctionalFamilyOverride<Stream<List<Uint8List?>>, Book> {
-  GetPagesFamily._()
+  PagesFamily._()
     : super(
         retry: null,
-        name: r'getPagesProvider',
+        name: r'pagesProvider',
         dependencies: null,
         $allTransitiveDependencies: null,
         isAutoDispose: true,
       );
 
-  GetPagesProvider call(Book book) =>
-      GetPagesProvider._(argument: book, from: this);
+  PagesProvider call(Book book) => PagesProvider._(argument: book, from: this);
 
   @override
-  String toString() => r'getPagesProvider';
+  String toString() => r'pagesProvider';
 }
 
 @ProviderFor(setCurrentPage)

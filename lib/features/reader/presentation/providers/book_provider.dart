@@ -13,12 +13,12 @@ import '../../providers.dart';
 part 'book_provider.g.dart';
 
 @riverpod
-Future<Book> getBook(Ref ref, int id) {
+Future<Book> book(Ref ref, int id) {
   return BookGetUseCase(ref.watch(bookRepositoryProvider))(id);
 }
 
 @riverpod
-Stream<List<Uint8List?>> getPages(Ref ref, Book book) {
+Stream<List<Uint8List?>> pages(Ref ref, Book book) {
   return BookGetPagesUseCase(ref.watch(bookRepositoryProvider))(book);
 }
 
