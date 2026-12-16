@@ -75,6 +75,57 @@ final class BookFamily extends $Family
   String toString() => r'bookProvider';
 }
 
+@ProviderFor(MenuVisible)
+final menuVisibleProvider = MenuVisibleProvider._();
+
+final class MenuVisibleProvider extends $NotifierProvider<MenuVisible, bool> {
+  MenuVisibleProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'menuVisibleProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$menuVisibleHash();
+
+  @$internal
+  @override
+  MenuVisible create() => MenuVisible();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$menuVisibleHash() => r'66221fb1f2ea082212734b9261b7cdaaa63b902a';
+
+abstract class _$MenuVisible extends $Notifier<bool> {
+  bool build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<bool, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
+}
+
 @ProviderFor(pages)
 final pagesProvider = PagesFamily._();
 
@@ -285,4 +336,55 @@ final class SetReadingStatusFamily extends $Family
 
   @override
   String toString() => r'setReadingStatusProvider';
+}
+
+@ProviderFor(Scrollable)
+final scrollableProvider = ScrollableProvider._();
+
+final class ScrollableProvider extends $NotifierProvider<Scrollable, bool> {
+  ScrollableProvider._()
+    : super(
+        from: null,
+        argument: null,
+        retry: null,
+        name: r'scrollableProvider',
+        isAutoDispose: true,
+        dependencies: null,
+        $allTransitiveDependencies: null,
+      );
+
+  @override
+  String debugGetCreateSourceHash() => _$scrollableHash();
+
+  @$internal
+  @override
+  Scrollable create() => Scrollable();
+
+  /// {@macro riverpod.override_with_value}
+  Override overrideWithValue(bool value) {
+    return $ProviderOverride(
+      origin: this,
+      providerOverride: $SyncValueProvider<bool>(value),
+    );
+  }
+}
+
+String _$scrollableHash() => r'14d35501d7588366a1020b0c1f0c2bb17968c64e';
+
+abstract class _$Scrollable extends $Notifier<bool> {
+  bool build();
+  @$mustCallSuper
+  @override
+  WhenComplete runBuild() {
+    final ref = this.ref as $Ref<bool, bool>;
+    final element =
+        ref.element
+            as $ClassProviderElement<
+              AnyNotifier<bool, bool>,
+              bool,
+              Object?,
+              Object?
+            >;
+    return element.handleCreate(ref, build);
+  }
 }

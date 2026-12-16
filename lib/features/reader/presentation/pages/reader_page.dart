@@ -3,8 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vector_math/vector_math_64.dart';
 
-import '../../../../shared/domain/entities/book.dart';
 import '../providers/book_provider.dart';
+import '../widgets/reader_menu.dart';
 
 class ReaderPage extends ConsumerStatefulWidget {
   final int bookId;
@@ -17,23 +17,25 @@ class ReaderPage extends ConsumerStatefulWidget {
 
 class _ReaderPageState extends ConsumerState<ReaderPage>
     with SingleTickerProviderStateMixin {
-  Animation? _animation;
+  Animation<Matrix4>? _animation;
   late final AnimationController _animationController;
-  Book? _book;
-  final _pageController = PageController();
+  late int _currentPage;
+  PageController? _pageController;
   final _transformationController = TransformationController();
-  bool _updateCurrentPage = false;
+  bool _shouldUpdateCurrentPage = false;
 
   void _onDoubleTapDown(TapDownDetails details) {
     if (_transformationController.value != .identity()) {
+      ref.read(scrollableProvider.notifier).setTrue();
       _animation =
           Matrix4Tween(
             begin: _transformationController.value,
             end: .identity(),
           ).animate(
-            CurveTween(curve: Curves.easeOut).animate(_animationController),
+            CurveTween(curve: Curves.easeInOut).animate(_animationController),
           );
     } else {
+      ref.read(scrollableProvider.notifier).setFalse();
       _animation =
           Matrix4Tween(
             begin: .identity(),
@@ -43,21 +45,83 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
               )
               ..scaleByVector3(Vector3.all(2)),
           ).animate(
-            CurveTween(curve: Curves.easeOut).animate(_animationController),
+            CurveTween(curve: Curves.easeInOut).animate(_animationController),
           );
     }
     _animationController.forward(from: 0);
   }
 
+  void _onInteractionEnd(_) {
+    if (_transformationController.value.row0[0] == 1.0) {
+      ref.read(scrollableProvider.notifier).setTrue();
+    } else {
+      ref.read(scrollableProvider.notifier).setFalse();
+    }
+  }
+
+  void _onLongPressEnd(_) {
+    _animation =
+        Matrix4Tween(
+          begin: _transformationController.value,
+          end: .identity(),
+        ).animate(
+          CurveTween(curve: Curves.easeInOut).animate(_animationController),
+        );
+    _animationController.forward(from: 0);
+  }
+
+  void _onLongPressMoveUpdate(LongPressMoveUpdateDetails details) {
+    _transformationController.value = .identity()
+      ..translateByVector2(
+        Vector2(
+          (-details.globalPosition.dx * (2 - 1)) -
+              details.localOffsetFromOrigin.dx * 10,
+          (-details.globalPosition.dy * (2 - 1)) -
+              details.localOffsetFromOrigin.dy * 10,
+        ),
+      )
+      ..scaleByVector3(Vector3.all(2));
+  }
+
+  void _onLongPressStart(LongPressStartDetails details) {
+    _animation =
+        Matrix4Tween(
+          begin: .identity(),
+          end: .identity()
+            ..translateByVector2(
+              Vector2(-details.globalPosition.dx, -details.globalPosition.dy),
+            )
+            ..scaleByVector3(Vector3.all(2)),
+        ).animate(
+          CurveTween(curve: Curves.easeInOut).animate(_animationController),
+        );
+    _animationController.forward(from: 0);
+  }
+
   void _onPageChanged(int value, Orientation orientation) {
-    if (_updateCurrentPage) {
+    if (_shouldUpdateCurrentPage) {
       if (orientation == .landscape) {
         value = value * 2;
         if (value == 0) value++;
       } else {
         value++;
       }
-      ref.read(setCurrentPageProvider(_book!.id, value));
+      _currentPage = value;
+      ref.read(setCurrentPageProvider(widget.bookId, value));
+      if (ref.watch(menuVisibleProvider)) {
+        SystemChrome.setEnabledSystemUIMode(.immersiveSticky);
+        ref.read(menuVisibleProvider.notifier).state = false;
+      }
+    }
+  }
+
+  void _onTap() {
+    if (ref.watch(menuVisibleProvider)) {
+      SystemChrome.setEnabledSystemUIMode(.immersiveSticky);
+      ref.read(menuVisibleProvider.notifier).state = false;
+    } else {
+      SystemChrome.setEnabledSystemUIMode(.edgeToEdge);
+      ref.read(menuVisibleProvider.notifier).state = true;
     }
   }
 
@@ -73,7 +137,7 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
   void initState() {
     _animationController =
         AnimationController(
-          duration: const Duration(milliseconds: 500),
+          duration: const Duration(milliseconds: 250),
           vsync: this,
         )..addListener(
           () => _transformationController.value =
@@ -85,7 +149,8 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
 
   @override
   void dispose() {
-    _pageController.dispose();
+    _animationController.dispose();
+    _pageController?.dispose();
     _transformationController.dispose();
     SystemChrome.setEnabledSystemUIMode(.edgeToEdge);
     super.dispose();
@@ -97,25 +162,34 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
         .watch(bookProvider(widget.bookId))
         .when(
           data: (book) {
-            _book ??= book;
             return ref
                 .watch(pagesProvider(book))
                 .when(
                   data: (pages) {
                     return OrientationBuilder(
                       builder: (context, orientation) {
-                        _updateCurrentPage = false;
-                        if (orientation == .portrait) {
-                          _pageController.jumpToPage(book.currentPage - 1);
-                        } else {
-                          _pageController.jumpToPage(
-                            ((book.currentPage - 1) / 2).round(),
+                        _shouldUpdateCurrentPage = false;
+                        if (_pageController == null) {
+                          _currentPage = book.currentPage;
+                          _pageController = PageController(
+                            initialPage: orientation == .portrait
+                                ? book.currentPage - 1
+                                : ((book.currentPage - 1) / 2).round(),
                           );
+                        } else {
+                          if (orientation == .portrait) {
+                            _pageController!.jumpToPage(_currentPage - 1);
+                          } else {
+                            _pageController!.jumpToPage(
+                              ((_currentPage - 1) / 2).round(),
+                            );
+                          }
                         }
-                        _updateCurrentPage = true;
+                        _shouldUpdateCurrentPage = true;
                         return Stack(
                           children: [
                             InteractiveViewer(
+                              onInteractionEnd: _onInteractionEnd,
                               transformationController:
                                   _transformationController,
                               child: PageView.builder(
@@ -145,9 +219,20 @@ class _ReaderPageState extends ConsumerState<ReaderPage>
                                     : ((pages.length - 1) / 2).toInt() + 1,
                                 onPageChanged: (value) =>
                                     _onPageChanged(value, orientation),
+                                physics: ref.watch(scrollableProvider)
+                                    ? null
+                                    : const NeverScrollableScrollPhysics(),
+                                reverse: true,
                               ),
                             ),
-                            GestureDetector(onDoubleTapDown: _onDoubleTapDown),
+                            GestureDetector(
+                              onDoubleTapDown: _onDoubleTapDown,
+                              onLongPressEnd: _onLongPressEnd,
+                              onLongPressMoveUpdate: _onLongPressMoveUpdate,
+                              onLongPressStart: _onLongPressStart,
+                              onTap: _onTap,
+                            ),
+                            if (ref.watch(menuVisibleProvider)) ReaderMenu(),
                           ],
                         );
                       },

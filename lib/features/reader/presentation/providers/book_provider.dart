@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/enums/reading_status.dart';
@@ -15,6 +16,12 @@ part 'book_provider.g.dart';
 @riverpod
 Future<Book> book(Ref ref, int id) {
   return BookGetUseCase(ref.watch(bookRepositoryProvider))(id);
+}
+
+@riverpod
+class MenuVisible extends _$MenuVisible {
+  @override
+  bool build() => false;
 }
 
 @riverpod
@@ -36,4 +43,14 @@ Future<void> setReadingStatus(Ref ref, int id, ReadingStatus status) {
     id,
     status,
   );
+}
+
+@riverpod
+class Scrollable extends _$Scrollable {
+  @override
+  bool build() => true;
+
+  void setFalse() => state = false;
+
+  void setTrue() => state = true;
 }
