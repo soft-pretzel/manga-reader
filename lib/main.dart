@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'core/di/injection.dart';
 import 'core/routing/router.dart';
 import 'core/services/shared_preferences_service.dart';
 import 'core/theme/theme.dart';
@@ -11,6 +12,7 @@ void main() async {
   final prefs = await SharedPreferencesWithCache.create(
     cacheOptions: const SharedPreferencesWithCacheOptions(),
   );
+  configureDependencies();
   runApp(
     ProviderScope(
       overrides: [sharedPreferencesWithCacheProvider.overrideWithValue(prefs)],

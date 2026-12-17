@@ -40,7 +40,7 @@ final class AddFolderProvider
   }
 }
 
-String _$addFolderHash() => r'c29eb54f6dc2d3af0f49e29f4fe0c9ff8413ffdf';
+String _$addFolderHash() => r'371b10e61837bf5adccfad3d4d38061aca4bb30b';
 
 @ProviderFor(deleteFolder)
 final deleteFolderProvider = DeleteFolderFamily._();
@@ -91,7 +91,7 @@ final class DeleteFolderProvider
   }
 }
 
-String _$deleteFolderHash() => r'97d0dda10cc87aaf3cc0a4815cf67260404fb9ba';
+String _$deleteFolderHash() => r'ec97202891478ba494631727bd7559f91be14145';
 
 final class DeleteFolderFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<int>, int> {
@@ -166,7 +166,7 @@ final class FolderCoversProvider
   }
 }
 
-String _$folderCoversHash() => r'5f928945b3c3156aea77d2b948a2c28da7861471';
+String _$folderCoversHash() => r'956a44ac12bc05c44e9e308ac36ded8c6db9d8f7';
 
 final class FolderCoversFamily extends $Family
     with $FunctionalFamilyOverride<Stream<List<String?>>, int> {
@@ -235,7 +235,7 @@ final class ParseFolderProvider
   }
 }
 
-String _$parseFolderHash() => r'e2025036be2b00d7f8ccd7323b906179ac4409e5';
+String _$parseFolderHash() => r'0fa764583510c949acae31f0f34fdf06cfb8b552';
 
 final class ParseFolderFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<void>, Folder> {

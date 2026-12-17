@@ -83,7 +83,7 @@ final class AddServerProvider
   }
 }
 
-String _$addServerHash() => r'943a968e340b953fa9da27bd2abb34e4f286923c';
+String _$addServerHash() => r'ecc6aba46979b74caa7cf4eff86c7e88e273c207';
 
 final class AddServerFamily extends $Family
     with
@@ -179,7 +179,7 @@ final class DeleteServerProvider
   }
 }
 
-String _$deleteServerHash() => r'da44dc47bf4ea01d6cc3c7fca50ca13abf28d799';
+String _$deleteServerHash() => r'bba7be90c17997d881d746e3ec3ddaa4b5ea2ac5';
 
 final class DeleteServerFamily extends $Family
     with $FunctionalFamilyOverride<FutureOr<int>, int> {

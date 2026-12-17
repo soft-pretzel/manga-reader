@@ -1,9 +1,9 @@
 import '../repositories/folder_repository.dart';
 
-class FolderDeleteUseCase {
+class DeleteFolder {
   final FolderRepository repository;
 
-  const FolderDeleteUseCase(this.repository);
+  const DeleteFolder(this.repository);
 
   Future<int> call(int id) {
     return repository.deleteFolder(id);

@@ -1,9 +1,9 @@
 import '../repositories/server_repository.dart';
 
-class ServerDeleteUseCase {
+class DeleteServer {
   final ServerRepository repository;
 
-  const ServerDeleteUseCase(this.repository);
+  const DeleteServer(this.repository);
 
   Future<int> call(int id) {
     return repository.deleteServer(id);

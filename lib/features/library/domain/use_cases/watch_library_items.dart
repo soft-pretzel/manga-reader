@@ -1,10 +1,10 @@
 import '../../../../shared/domain/entities/library_item.dart';
 import '../repositories/library_item_repository.dart';
 
-class LibraryWatchItemsUseCase {
+class WatchLibraryItems {
   final LibraryItemRepository libraryItemRepository;
 
-  const LibraryWatchItemsUseCase(this.libraryItemRepository);
+  const WatchLibraryItems(this.libraryItemRepository);
 
   Stream<List<LibraryItem>> call(int? parentId) {
     return libraryItemRepository.watchLibraryItems(parentId);

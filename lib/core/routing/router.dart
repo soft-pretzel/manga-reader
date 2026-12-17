@@ -3,6 +3,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../features/home/presentation/pages/home_page.dart';
 import '../../features/library/presentation/pages/library_page.dart';
+import '../../features/library/presentation/pages/library_page_new.dart';
 import '../../features/reader/presentation/pages/reader_page.dart';
 import '../../features/settings/presentation/pages/settings_page.dart';
 import 'routes.dart';
@@ -64,14 +65,14 @@ final router = GoRouter(
               name: RouteNames.library,
               path: RoutePaths.library,
               builder: (context, state) {
-                return LibraryPage();
+                return const LibraryPageNew();
               },
               routes: [
                 GoRoute(
                   name: RouteNames.folder,
                   path: RoutePaths.folder,
                   builder: (context, state) {
-                    return LibraryPage(
+                    return LibraryPageNew(
                       folderId: int.parse(state.pathParameters['folderId']!),
                     );
                   },

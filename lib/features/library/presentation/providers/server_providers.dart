@@ -2,8 +2,8 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 
 import '../../../../core/enums/server_type.dart';
 import '../../domain/entities/server.dart';
-import '../../domain/use_cases/server_add_use_case.dart';
-import '../../domain/use_cases/server_delete_use_case.dart';
+import '../../domain/use_cases/add_server.dart';
+import '../../domain/use_cases/delete_server.dart';
 import '../../providers.dart';
 
 part 'server_providers.g.dart';
@@ -18,7 +18,7 @@ Future<Server> addServer(
   required String url,
   String? username,
 }) {
-  return ServerAddUseCase(ref.watch(serverRepositoryProvider))(
+  return AddServer(ref.watch(serverRepositoryProvider))(
     apiKey: apiKey,
     name: name,
     password: password,
@@ -30,5 +30,5 @@ Future<Server> addServer(
 
 @riverpod
 Future<int> deleteServer(Ref ref, int id) {
-  return ServerDeleteUseCase(ref.watch(serverRepositoryProvider))(id);
+  return DeleteServer(ref.watch(serverRepositoryProvider))(id);
 }
